@@ -318,15 +318,16 @@ def recover_target(p, fence_rect, recover_in):
 def recover_move(pose, ctx, recover_in):
     """Turn to, then drive to, the recovery point (any final heading).
 
-    Already that far inside (a drive was refused near the fence): head for the center.
+    If that point gives no move (already there, or closer than the smallest drive):
+    head for the fence center instead.
     """
     r = ctx.geom.fence_rect
-    tx, ty = recover_target((pose.x, pose.y), r, recover_in)
     params = dataclasses.replace(ctx.params, ang_tol=math.pi, near_dist=0.0)
-    if math.hypot(tx - pose.x, ty - pose.y) <= params.pos_tol:
-        tx, ty = r.cx, r.cy
-    move = next_move(pose, Pose2(tx, ty, pose.theta), params, ctx.feasible)
-    return None if move is None else calibrated_spin(move, params, ctx.calib)
+    for tx, ty in (recover_target((pose.x, pose.y), r, recover_in), (r.cx, r.cy)):
+        move = next_move(pose, Pose2(tx, ty, pose.theta), params, ctx.feasible)
+        if move is not None:
+            return calibrated_spin(move, params, ctx.calib)
+    return None
 
 
 class Fence(Behavior):
@@ -346,27 +347,38 @@ class Fence(Behavior):
         return Proposal(self.name, move, f'outside fence at ({p.x:.3f}, {p.y:.3f})')
 
 
-def fence_filter(pose, proposal, ctx, overshoot, recover_in):
+def fence_filter(pose, proposal, ctx, overshoot, recover_in, guard_angle=0.0):
     """S node on the output: shorten a drive whose (1 + overshoot) end leaves the fence.
 
-    Too short after shortening (or starting outside) -> the fence recovery move.
+    The end is checked for headings theta and theta +- guard_angle (heading error and
+    veer, e.g. along an edge). Too short after shortening (or starting outside and not
+    heading in) -> the fence recovery move.
     """
     move = proposal.move
     if move is None or move.kind != 'drive':
         return proposal
     rect = ctx.geom.fence_rect
-    c, s = math.cos(pose.theta), math.sin(pose.theta)
     d = move.value * (1.0 + overshoot)
-    if inside((pose.x + d * c, pose.y + d * s), rect):
+    if not inside((pose.x, pose.y), rect):
+        end = (pose.x + d * math.cos(pose.theta), pose.y + d * math.sin(pose.theta))
+        if inside(end, rect):
+            return proposal
+        return _recover(pose, proposal, ctx, recover_in)
+    reach = min(_ray_exit(pose.x, pose.y, math.cos(pose.theta + a), math.sin(pose.theta + a),
+                          rect) for a in {0.0, guard_angle, -guard_angle})
+    if d <= reach + EPS:
         return proposal
-    start_in = inside((pose.x, pose.y), rect)
-    allowed = _ray_exit(pose.x, pose.y, c, s, rect) / (1.0 + overshoot) if start_in else 0.0
-    short = Move('drive', allowed)
-    if start_in and allowed > EPS and ctx.feasible(short):
+    short = Move('drive', reach / (1.0 + overshoot))
+    if short.value > EPS and ctx.feasible(short):
         return Proposal('fence', short,
-                        f'{proposal.behavior}: drive {move.value:.3f} -> {allowed:.3f}')
+                        f'{proposal.behavior}: drive {move.value:.3f} -> {short.value:.3f}')
+    return _recover(pose, proposal, ctx, recover_in)
+
+
+def _recover(pose, proposal, ctx, recover_in):
     rec = recover_move(pose, ctx, recover_in)
-    return Proposal('fence', rec, f'{proposal.behavior}: drive {move.value:.3f} -> recover')
+    return Proposal('fence', rec, f'{proposal.behavior}: drive {proposal.move.value:.3f} '
+                    '-> recover')
 
 
 def _ray_exit(x, y, c, s, rect):

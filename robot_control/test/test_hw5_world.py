@@ -70,7 +70,7 @@ def test_hw5_nav_config():
     assert not {'plan', 'exec', 'fast'} & set(cfg)
     c = cfg['cover']
     assert c['edge_overlap'] == 0.0 and c['fence'] == pytest.approx(0.03)
-    assert c['target'] == pytest.approx(0.95) and c['time_limit_s'] == 1500
+    assert c['target'] == pytest.approx(0.98) and c['time_limit_s'] == 1500
     assert set(cfg['behaviors']) == {'localize', 'fence'}
     assert params_from_config(cfg).view_dist == pytest.approx(3.5)
 

@@ -8,7 +8,7 @@ tolerance:              # defaults; the coverage executor overrides them per way
   ang_deg: 8.0
 
 levels:
-  drive: [0.3, 0.2]
+  drive: [0.3]          # study_wood2_hw2_ext has drive trials at cmd 0.3 only
   spin: [0.35]
 
 look:
@@ -29,6 +29,7 @@ control:
   max_drive: 0.75
   undershoot_k: 0.03
   undershoot_c: 0.03     # HW4 fast
+  drive_gain: 1.2        # F7: real drive / commanded (HW3, HW4 fast: drives 15-20 % long); check in E4
   undershoot_min: 0.3
   min_split_deg: 45.0
   fine_max_deg: 0.0
@@ -50,14 +51,15 @@ cover:
   lane_spacing_max: 0.14
   wp_spacing: 0.8
   grid_res: 0.02
-  target: 0.95           # of the whole arena
+  target: 0.98           # estimated coverage; F7 sim: 0.98 -> true >= 95 % in 30/30 seeds (0.95 -> ~93 %)
   stop_at_target: true
   time_limit_s: 1500     # 25 min
   min_hole_area: 0.01    # m^2
   patch_rounds: 2
   max_steps: 2000
   exec: {lane_pos: 0.05, lane_ang_deg: 8.0, pass_ang_deg: 15.0, patch_pos: 0.06,
-         guard_overshoot: 0.25}
+         guard_overshoot: 0.25,
+         guard_angle_deg: 6.0}   # F7: fence check also at heading +- 6 deg (veer along edges)
 
 behaviors:
   localize: {enter_xy: 0.08, exit_xy: 0.05, enter_theta_deg: 8.0, exit_theta_deg: 5.0,

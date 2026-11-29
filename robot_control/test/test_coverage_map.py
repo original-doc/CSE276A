@@ -119,3 +119,28 @@ def test_holes_area_centroid_and_min_area():
     assert len(h.cells) == 50
     assert h.centroid == pytest.approx((0.30, 0.65))
     assert h.bbox == pytest.approx((0.20, 0.60, 0.40, 0.70))
+
+
+def test_start_once_does_not_double_count_joints():
+    a, b, c = (0.5, 1.0), (1.2, 1.0), (1.9, 1.0)
+    m = new_map()
+    m.sweep(a, a, L, W)                         # body at the start
+    m.sweep(a, b, L, W, start_once=True)
+    m.sweep(b, c, L, W, start_once=True)
+    assert m.counts.max() == 1 and m.overlap() == 0.0
+    whole = new_map()
+    whole.sweep(a, c, L, W)
+    assert m.fraction() == whole.fraction()      # coverage is unchanged
+    old = new_map()
+    old.sweep(a, b, L, W)
+    old.sweep(b, c, L, W)
+    assert old.overlap() > 0.1                  # the joint counted twice
+
+
+def test_start_once_marks_turned_body():
+    m = new_map()
+    m.sweep((1.5, 1.5), (1.5, 2.0), L, W, heading=math.pi / 2, start_once=True)
+    full = new_map()
+    full.sweep((1.5, 1.5), (1.5, 2.0), L, W)
+    assert (m.counts > 0).sum() == (full.counts > 0).sum()   # start body still covered
+    assert m.counts.max() == 1

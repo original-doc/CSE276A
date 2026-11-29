@@ -77,7 +77,7 @@ def test_fence_suppresses_localize(ctx):
 
 def test_stop_inhibits_everything(ctx):
     arb = make(ctx)[0]
-    p = arb.decide(state(Pose2(0.01, 1.5, 0.0), sigma=(0.1, 0.1, 0.1), coverage=0.96))
+    p = arb.decide(state(Pose2(0.01, 1.5, 0.0), sigma=(0.1, 0.1, 0.1), coverage=0.99))
     assert p == Proposal('stop', None, 'target')
 
 
@@ -85,8 +85,8 @@ def test_stop_inhibits_everything(ctx):
 
 def test_stop_conditions(ctx):
     _, _, stop, *_ = make(ctx)
-    assert stop.propose(state(MID, coverage=0.95)).note == 'target'
-    assert stop.propose(state(MID, coverage=0.5)) is None
+    assert stop.propose(state(MID, coverage=COVER['target'])).note == 'target'
+    assert stop.propose(state(MID, coverage=COVER['target'] - 0.01)) is None
     assert stop.propose(state(MID, t=1500.0)).note == 'time'
     _, _, stop2, *_ = make(ctx, cover={'stop_at_target': False})
     assert stop2.propose(state(MID, coverage=0.99)) is None

@@ -39,9 +39,11 @@ class CoverageMap:
         b = min(n, int(math.ceil((hi - origin) / self.res)) + 1)
         return a, b
 
-    def sweep(self, a, b, length, width, heading=0.0):
+    def sweep(self, a, b, length, width, heading=0.0, start_once=False):
         """Mark the body rectangle of a straight drive a -> b; heading is used only if a == b.
 
+        start_once: the body at a was already there before this drive (end of the last
+        drive, or a turn): its cells are covered, but their count is not raised again.
         Returns the number of cells covered for the first time.
         """
         dx, dy = b[0] - a[0], b[1] - a[1]
@@ -63,6 +65,10 @@ class CoverageMap:
         inside = (s >= -hl - EPS) & (s <= d + hl + EPS) & (np.abs(t) <= hw + EPS)
         block = self.counts[i0:i1, j0:j1]
         new = int(np.count_nonzero(inside & (block == 0)))
+        if start_once:
+            at_start = inside & (s <= hl + EPS)
+            block[at_start & (block == 0)] = 1
+            inside = inside & ~at_start
         block[inside] += 1
         return new
 

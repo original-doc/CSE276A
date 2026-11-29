@@ -21,7 +21,9 @@ def load(name):
 
 CFG, WORLD_DATA = load('nav.yaml'), load('world.yaml')
 WORLD = parse_world(WORLD_DATA)
-IDEAL = SimNoise(drive_scale=1.0, drive_sigma=0.0, drift=0.0, spin_scale=1.0, spin_sigma=0.0,
+# drive_gain is exact for the ideal rover
+IDEAL = SimNoise(drive_scale=CFG['control']['drive_gain'], drive_sigma=0.0, drift=0.0,
+                 spin_scale=1.0, spin_sigma=0.0,
                  obs_xy=0.0, obs_psi=0.0, max_dist=3.5)
 FILES = ['config.yaml', 'plan.yaml', 'trajectory.csv', 'steps.csv', 'observations.csv',
          'behaviors.csv', 'coverage.csv', 'coverage.npz', 'summary.yaml', 'console.txt']
@@ -115,7 +117,7 @@ def test_logs_complete(full_run):
 def test_stops_at_target(tmp_path):
     s = Rig(tmp_path).session.run()
     assert s.stop_reason == 'target'
-    assert 0.95 <= s.coverage < 0.99
+    assert CFG['cover']['target'] <= s.coverage < CFG['cover']['target'] + 0.01
 
 
 def test_max_lanes(tmp_path):
@@ -139,7 +141,8 @@ def test_dry_run_never_moves(tmp_path):
     out = rig.session.dry_run()
     assert rig.executed == []
     assert len(out) == 3
-    assert all(p.behavior == 'sweep' and p.move.kind == 'drive' for p in out)
+    # first lane hugs the bottom edge: the fence filter shortens the drive (guard angle)
+    assert all(p.move.kind == 'drive' and 'sweep' in p.behavior + p.note for p in out)
 
 
 def test_halt_writes_logs(tmp_path):

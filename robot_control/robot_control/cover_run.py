@@ -249,9 +249,11 @@ class CoverSession:
             ids = nav.update_from_look(k)
             sig = sigmas(est.pose_cov())
             state = CoverState(est.pose(), sig, ids, cmap.fraction(), 0.0, k)
+            ex = self.cover_cfg['exec']
             p = fence_filter(state.pose, arb.decide(state), self.ctx,
-                             float(self.cover_cfg['exec']['guard_overshoot']),
-                             float(self.cfg['behaviors']['fence']['recover_in']))
+                             float(ex['guard_overshoot']),
+                             float(self.cfg['behaviors']['fence']['recover_in']),
+                             math.radians(float(ex.get('guard_angle_deg', 0.0))))
             out.append(p)
             self.say(f'estimate {fmt_pose(state.pose)} sigma ({sig[0]:.3f}, {sig[1]:.3f}, '
                      f'{math.degrees(sig[2]):.1f} deg), tags {ids} -> {p.behavior}: '
@@ -272,6 +274,7 @@ class CoverLoop:
         c = sess.cover_cfg
         self.overshoot = float(c['exec']['guard_overshoot'])
         self.recover_in = float(sess.cfg['behaviors']['fence']['recover_in'])
+        self.guard_angle = math.radians(float(c['exec'].get('guard_angle_deg', 0.0)))
         self.max_steps = int(c['max_steps'])
         self.behaviors = Counter()
         self.distance = 0.0
@@ -303,10 +306,10 @@ class CoverLoop:
             return
         (a, ta), b = self.pending, self.est.pose()
         r = self.s.world.robot
-        new = self.cmap.sweep((a.x, a.y), (b.x, b.y), r.length, r.width)
+        new = self.cmap.sweep((a.x, a.y), (b.x, b.y), r.length, r.width, a.theta, True)
         if self.true_map is not None:
             tb = self.s.true_pose()
-            self.true_map.sweep((ta.x, ta.y), (tb.x, tb.y), r.length, r.width)
+            self.true_map.sweep((ta.x, ta.y), (tb.x, tb.y), r.length, r.width, ta.theta, True)
         self.log.on_coverage(self.now(), self.step, self.distance, self.cmap, new,
                              self.true_map)
         self.pending = None
@@ -320,7 +323,8 @@ class CoverLoop:
             self.outside_fence += 1
         p = self.arb.decide(state)
         if p.move is not None:
-            p = fence_filter(pose, p, self.s.ctx, self.overshoot, self.recover_in)
+            p = fence_filter(pose, p, self.s.ctx, self.overshoot, self.recover_in,
+                             self.guard_angle)
         patch = self.arb.layers[-1]
         if len(patch.history) != len(self.s.record['patches']):
             self.s.write_plan(patch)
@@ -339,7 +343,7 @@ class CoverLoop:
             self.stop_reason = f'no calibrated level for {p.move}'
             return False
         if step.kind == 'drive':
-            self.distance += step.amount
+            self.distance += step.amount * self.s.params.drive_gain
             self.pending = before
         return True
 
