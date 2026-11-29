@@ -61,5 +61,5 @@ cover:
 
 behaviors:
   localize: {enter_xy: 0.08, exit_xy: 0.05, enter_theta_deg: 8.0, exit_theta_deg: 5.0,
-             no_tag_looks: 3, max_steps: 6}
+             no_tag_looks: 3, max_steps: 6, cooldown_steps: 3}   # cooldown: F6 ideal run
   fence: {recover_in: 0.05}

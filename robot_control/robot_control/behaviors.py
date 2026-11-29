@@ -83,8 +83,18 @@ class Behavior:
 
 # ---------- L1 Sweep / L0 Patch ----------
 
+def passed(pose, goal, heading, tol):
+    """The robot is level with or beyond goal along `heading` (overshoot is fine)."""
+    dx, dy = pose.x - goal.x, pose.y - goal.y
+    return dx * math.cos(heading) + dy * math.sin(heading) >= -tol
+
+
 class GoalFollower(Behavior):
-    """Follow a list of LaneGoals; a goal whose next move is None (or too small) is done."""
+    """Follow a list of LaneGoals; a goal whose next move is None (or too small) is done.
+
+    'start' goals are reached as in HW4. 'pass' / 'end' goals sit on a straight track:
+    once the robot is level with them (or past), only the end's turn is left.
+    """
 
     def __init__(self, ctx):
         self.ctx = ctx
@@ -94,14 +104,37 @@ class GoalFollower(Behavior):
     def params_for(self, goal):
         raise NotImplementedError
 
+    def travel_heading(self, goal):
+        return goal.pose.theta
+
+    def turns_at(self, goal):
+        """Heading still to reach once a passed goal is level (False: none)."""
+        return False
+
+    def target(self, pose, goal, params):
+        """Pose to steer to, or None when the goal is done."""
+        g = goal.pose
+        if goal.kind == 'start' or not passed(pose, g, self.travel_heading(goal),
+                                              params.pos_tol):
+            return g
+        return Pose2(pose.x, pose.y, g.theta) if self.turns_at(goal) else None
+
     def follow(self, state):
         while self.index < len(self.goals):
             g = self.goals[self.index]
-            move = goal_move(state.pose, g.pose, self.params_for(g), self.ctx)
+            params = self.params_for(g)
+            aim = self.target(state.pose, g, params)
+            move = None if aim is None else goal_move(state.pose, aim, params, self.ctx)
             if move is not None:
                 return Proposal(self.name, move, f'{g.kind} {g.lane} (#{self.index})')
             self.index += 1
         return None
+
+
+def lane_params(params, pos, ang, undershoot):
+    """near_dist 0: never skip a lane goal for being beside the robot (HW4 near_skip)."""
+    p = dataclasses.replace(params, pos_tol=pos, ang_tol=ang, near_dist=0.0)
+    return p if undershoot else dataclasses.replace(p, undershoot_k=0.0, undershoot_c=0.0)
 
 
 class Sweep(GoalFollower):
@@ -111,14 +144,23 @@ class Sweep(GoalFollower):
         super().__init__(ctx)
         self.goals = list(goals)
         self.tol = tol
+        self.lane_heading = {g.lane: g.pose.theta for g in self.goals if g.kind == 'start'}
 
     @property
     def done(self):
         return self.index >= len(self.goals)
 
+    def travel_heading(self, goal):
+        return self.lane_heading.get(goal.lane, goal.pose.theta)
+
+    def turns_at(self, goal):
+        return goal.kind == 'end'
+
     def params_for(self, goal):
-        ang = self.tol.pass_ang if goal.kind == 'pass' else self.tol.lane_ang
-        return dataclasses.replace(self.ctx.params, pos_tol=self.tol.lane_pos, ang_tol=ang)
+        # A pass may be overshot (the next one is on the same line): drive the full way.
+        if goal.kind == 'pass':
+            return lane_params(self.ctx.params, self.tol.lane_pos, self.tol.pass_ang, False)
+        return lane_params(self.ctx.params, self.tol.lane_pos, self.tol.lane_ang, True)
 
     def propose(self, state):
         return self.follow(state)
@@ -136,17 +178,17 @@ class Patch(GoalFollower):
         self.max_rounds = max_rounds
         self.rounds = 0
         self.exhausted = False
-        self.why = ''       # 'no holes' | 'patch rounds used'
+        self.why = ''       # 'no holes' | 'patch rounds used' | 'lanes done' (0 rounds)
         self.history = []   # one entry per round, for plan.yaml
 
     def params_for(self, goal):
-        return dataclasses.replace(self.ctx.params, pos_tol=self.tol.patch_pos,
-                                   ang_tol=self.tol.patch_ang)
+        return lane_params(self.ctx.params, self.tol.patch_pos, self.tol.patch_ang,
+                           goal.kind == 'start')
 
     def new_round(self, state):
         """Plan the next round from the coverage map; False if there is nothing to do."""
         if self.rounds >= self.max_rounds:
-            self.why = 'patch rounds used'
+            self.why = 'patch rounds used' if self.max_rounds else 'lanes done'
             return False
         holes = self.cmap.holes(self.min_area)
         if not holes:
@@ -181,19 +223,22 @@ class LocalizeCfg:
     exit_theta: float       # rad
     no_tag_looks: int
     max_steps: int
+    cooldown_steps: int = 0     # after an exit / give-up, steps before sigma can re-enter
 
     @classmethod
     def from_config(cls, c):
         r = math.radians
         return cls(float(c['enter_xy']), float(c['exit_xy']), r(float(c['enter_theta_deg'])),
-                   r(float(c['exit_theta_deg'])), int(c['no_tag_looks']), int(c['max_steps']))
+                   r(float(c['exit_theta_deg'])), int(c['no_tag_looks']), int(c['max_steps']),
+                   int(c.get('cooldown_steps', 0)))
 
 
 class Localize(Behavior):
     """Turn towards tags when the estimate is uncertain or no tag was seen for a while.
 
     Hysteresis: enters above enter_*, leaves below exit_* (with a tag update). Gives up
-    after max_steps or when no tag is left to search; stays off until the next update.
+    after max_steps or when no tag is left to search; stays off until a tag update with
+    sigma below enter_* (far tags alone may never bring sigma below exit_*).
     """
 
     name = 'localize'
@@ -206,23 +251,30 @@ class Localize(Behavior):
         self.searched = set()
         self.steps = 0
         self.no_tag = 0
+        self.cooldown = 0
 
     def reset(self):
         self.active = False
         self.searched = set()
         self.steps = 0
+        self.cooldown = self.cfg.cooldown_steps
 
     def update(self, state):
         sxy, sth = max(state.sigma[0], state.sigma[1]), state.sigma[2]
         c = self.cfg
+        # A lower layer's turn raises sigma again: let it act before sigma can re-enter.
+        cooling = self.cooldown > 0
+        self.cooldown = max(self.cooldown - 1, 0)
+        uncertain = (sxy > c.enter_xy or sth > c.enter_theta) and not cooling
         if state.tags_used:
             self.no_tag = 0
-            self.gave_up = False
+            if not uncertain:
+                self.gave_up = False    # re-arm only once the estimate has recovered
             if self.active and sxy < c.exit_xy and sth < c.exit_theta:
                 self.reset()
         else:
             self.no_tag += 1
-        enter = sxy > c.enter_xy or sth > c.enter_theta or self.no_tag >= c.no_tag_looks
+        enter = uncertain or self.no_tag >= c.no_tag_looks
         if enter and not self.active and not self.gave_up:
             self.active = True
 

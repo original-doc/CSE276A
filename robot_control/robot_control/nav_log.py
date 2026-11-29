@@ -14,6 +14,13 @@ HW3 (SlamCsvLog, one <dir> per phase: run_<time>/square, run_<time>/octagon) add
 HW4 (plan_run.PlanSession) adds
 <dir>/plan.yaml         planner, polyline, waypoints, length, clearance, stats, replans
 <dir>/plan.npz          planner data for plots (safe: D, label, gvd; fast: vertices, edges)
+
+HW5 (cover_run.CoverSession) adds
+<dir>/plan.yaml         geometry, lanes, waypoints; patch rounds appended
+<dir>/behaviors.csv     every step: winning behavior, move, estimate, coverage, tags
+<dir>/coverage.csv      after every drive: distance, coverage, overlap
+<dir>/coverage.npz      final counts (estimate); counts_true in simulation
+<dir>/summary.yaml      time, counts, behavior steps, coverage, stop reason
 """
 import csv
 import math
@@ -286,3 +293,49 @@ def write_plan_npz(path, plan):
                     edges=np.array(e['edges'], dtype=int).reshape(-1, 2),
                     expanded=np.array(e['expanded'], dtype=int))
     np.savez(path, **data)
+
+
+# ---------- HW5 coverage ----------
+
+def move_cells(move):
+    """Move -> (kind, value in m or deg); empty for stop."""
+    if move is None:
+        return ['', '']
+    v = move.value if move.kind == 'drive' else math.degrees(move.value)
+    return [move.kind, f'{v:.4f}']
+
+
+class CoverLog:
+    """behaviors.csv and coverage.csv of one HW5 run; t = seconds since the run start."""
+
+    def __init__(self, run_dir):
+        self.files = []
+        self.beh = self._open(run_dir, 'behaviors.csv', [
+            't', 'step', 'behavior', 'note', 'move', 'value', 'x', 'y', 'theta_deg', 'sx',
+            'sy', 'stheta_deg', 'coverage', 'tags'])
+        self.cov = self._open(run_dir, 'coverage.csv', [
+            't', 'step', 'distance', 'coverage', 'overlap', 'new_cells', 'coverage_true'])
+
+    def _open(self, run_dir, name, header):
+        f = open(os.path.join(run_dir, name), 'w', newline='')
+        self.files.append(f)
+        w = csv.writer(f)
+        w.writerow(header)
+        return w
+
+    def on_decision(self, t, state, proposal):
+        self.beh.writerow([f'{t:.2f}', state.step, proposal.behavior, proposal.note,
+                           *move_cells(proposal.move), *pose_cells(state.pose),
+                           *sigma_cells(state.sigma), f'{state.coverage:.4f}',
+                           ' '.join(str(i) for i in state.tags_used)])
+        self.files[0].flush()
+
+    def on_coverage(self, t, step, distance, cmap, new_cells, true_map=None):
+        true = f'{true_map.fraction():.4f}' if true_map is not None else ''
+        self.cov.writerow([f'{t:.2f}', step, f'{distance:.3f}', f'{cmap.fraction():.4f}',
+                           f'{cmap.overlap():.4f}', new_cells, true])
+        self.files[1].flush()
+
+    def close(self):
+        for f in self.files:
+            f.close()

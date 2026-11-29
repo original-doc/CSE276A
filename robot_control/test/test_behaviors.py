@@ -100,10 +100,10 @@ def test_stop_when_sweep_and_patch_finish_same_step(ctx):
     assert patch.exhausted and p == Proposal('stop', None, 'no holes')
 
 
-def test_stop_when_patch_rounds_used(ctx):
-    arb, cmap, _, _, _, sweep, _ = make(ctx, cover={'patch_rounds': 0})
+def test_stop_after_lanes_without_patching(ctx):
+    arb, cmap, _, _, _, sweep, _ = make(ctx, cover={'patch_rounds': 0})   # max_lanes runs
     sweep.index = len(sweep.goals)
-    assert arb.decide(state(MID)).note == 'patch rounds used'
+    assert arb.decide(state(MID)).note == 'lanes done'
 
 
 # ---------- Localize ----------
@@ -141,7 +141,7 @@ def test_localize_after_looks_without_tags(ctx):
 
 
 def test_localize_searches_new_tags_then_gives_up(ctx):
-    loc = loc_layer(ctx, max_steps=3)
+    loc = loc_layer(ctx, max_steps=3, cooldown_steps=0)
     high = state(MID, sigma=(0.1, 0.1, 0.1), tags=())
     seen = []
     for _ in range(3):
@@ -150,7 +150,20 @@ def test_localize_searches_new_tags_then_gives_up(ctx):
     assert len(set(seen)) == 3                      # each search excludes earlier tags
     assert step_loc(loc, high) is None and loc.gave_up
     assert step_loc(loc, high) is None              # stays off without a tag update
-    assert step_loc(loc, state(MID, sigma=(0.1, 0.1, 0.1))) is not None  # update re-arms
+    # far tags only: an update with sigma still high does not re-arm (F6 loop)
+    assert step_loc(loc, state(MID, sigma=(0.1, 0.1, 0.1))) is None and loc.gave_up
+    assert step_loc(loc, state(MID)) is None and not loc.gave_up     # recovered: re-armed
+    assert step_loc(loc, high) is not None
+
+
+def test_localize_cooldown_after_exit(ctx):
+    loc = loc_layer(ctx, cooldown_steps=2)
+    assert step_loc(loc, state(MID, sigma=(0.09, 0.01, 0.01))) is not None
+    assert step_loc(loc, state(MID)) is None                         # exit
+    spun = state(MID, sigma=(0.01, 0.01, math.radians(14)))          # a Sweep turn
+    assert step_loc(loc, spun) is None
+    assert step_loc(loc, spun) is None
+    assert step_loc(loc, spun) is not None                           # cooldown over
 
 
 def test_localize_gives_up_without_tags_to_search(ctx):
@@ -296,3 +309,37 @@ def test_perfect_motion_reaches_target(ctx):
     assert p.behavior == 'stop' and p.note == 'target'
     assert cmap.fraction() >= COVER['target']
     assert set(arb.counts) == {'sweep', 'stop'}
+
+
+# ---------- passed goals (F6) ----------
+
+def test_overshot_pass_is_done(ctx):
+    *_, sweep, _ = make(ctx)
+    g = GOALS[1].pose                                       # pass on lane 0, +x
+    sweep.index = 1
+    p = sweep.propose(state(Pose2(g.x + 0.12, g.y + 0.02, 0.0)))   # 12 cm past it
+    assert sweep.index == 2 and p.move.kind == 'drive'      # no turn-around
+
+
+def test_overshot_lane_end_only_turns(ctx):
+    *_, sweep, _ = make(ctx)
+    end = next(i for i, g in enumerate(GOALS) if g.kind == 'end')
+    sweep.index = end
+    g = GOALS[end].pose
+    p = sweep.propose(state(Pose2(g.x + 0.05, g.y, 0.0)))
+    assert p.move.kind == 'spin' and p.move.value > 0 and sweep.index == end
+
+
+def test_short_of_lane_end_drives_on(ctx):
+    *_, sweep, _ = make(ctx)
+    end = next(i for i, g in enumerate(GOALS) if g.kind == 'end')
+    sweep.index = end
+    g = GOALS[end].pose
+    p = sweep.propose(state(Pose2(g.x - 0.09, g.y, math.radians(50))))   # HW4 would skip
+    assert p.move.kind == 'spin' and p.move.value < 0       # turn back to drive the 9 cm
+
+
+def test_pass_drives_full_length(ctx):
+    *_, sweep, _ = make(ctx)
+    p = sweep.propose(state(START))
+    assert p.move == Move('drive', pytest.approx(GOALS[1].pose.x - START.x))   # no undershoot
