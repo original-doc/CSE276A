@@ -18,7 +18,7 @@ def outcomes(tmp_path_factory):
 
 @pytest.fixture(scope='module')
 def no_overshoot(tmp_path_factory):
-    """drive_gain 1.2 is wrong: the robot drives exactly what it is told."""
+    """drive_gain is wrong: the robot drives exactly what it is told."""
     noise = dataclasses.replace(measured_noise(), drive_scale=1.0)
     return [run_hw5(tmp_path_factory.mktemp(f'n{s}'), s, noise=noise) for s in range(5)]
 

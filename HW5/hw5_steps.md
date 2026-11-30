@@ -116,7 +116,7 @@ Robot on S.
 ros2 launch robot_control hw5_launch.py dry_run:=true
 ```
 Expect:
-- the startup lines: calibration, world, nav config, start, `max_lanes: all  drive_gain: 1.2`
+- the startup lines: calibration, world, nav config, start, `max_lanes: all  drive_gain: 1.08`
 - `=== 22 lanes along x, ... m, ... waypoints; margins ...`
 - 3 lines `estimate (x, y, θ) sigma (...), tags [...] -> sweep: drive ... pass 0 (#0)`, with
   the estimate within a few cm / a few deg of `start`
@@ -139,8 +139,8 @@ Watch:
 - `localize` lines: only after long drives or when few tags are seen, not after every step
 - `fence` lines: a drive that would leave the fence is shortened (`drive 0.800 -> 0.512`)
 
-**Check `drive_gain` (1.2).** The robot drives about 20 % farther than commanded on this floor,
-so a planned 0.8 m drive is sent as 0.667 m. Two ways to check it:
+**Check `drive_gain` (1.08).** The robot drives about 8 % farther than commanded on this floor,
+so a planned 0.8 m drive is sent as 0.741 m. Two ways to check it:
 1. Tape: on the first lane, mark the robot center before and after the first drive.
    The real distance should be close to the planned 0.8 m.
 2. Logs (Mac, after step 8): driven / planned for every drive ≥ 0.3 m that ended with a look
@@ -160,7 +160,7 @@ so a planned 0.8 m drive is sent as 0.667 m. Two ways to check it:
    the tags, so this number is pulled toward 1. Trust the tape when the two disagree.
 
 If the real distance is off, set `control: drive_gain` in `nav.yaml` to
-1.2 × (real / planned) and repeat the short test.
+1.08 × (real / planned) and repeat the short test.
 
 ## 6. Full run (E5)
 
@@ -213,7 +213,7 @@ Tunables in `nav.yaml`:
 
 | key | default | what |
 |---|---|---|
-| `control: drive_gain` | `1.2` | real / commanded drive distance (step 5) |
+| `control: drive_gain` | `1.08` | real / commanded drive distance (step 5) |
 | `cover: target` / `stop_at_target` | `0.98` / `true` | stop at this **estimated** coverage (sim: true ≥ 95 % in 30/30 runs) |
 | `cover: time_limit_s` | `1500` | 25 min |
 | `cover: lane_spacing_max` | `0.14` m | lane spacing ≤ this (body width 0.168) |

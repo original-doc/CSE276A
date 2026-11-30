@@ -35,7 +35,8 @@ def real_calib():
 def measured_noise(max_dist=None):
     cfg = load_yaml(NAV_YAML)
     o = cfg['ekf']['obs']
-    return SimNoise(drive_scale=1.20, drift=math.radians(5.0), spin_scale=0.86,
+    # drive_scale: robot run 11-30 (gain 1.2 drove ~0.9 of plan); HW3 said 1.2
+    return SimNoise(drive_scale=1.08, drift=math.radians(5.0), spin_scale=0.86,
                     obs_xy=o['a'], obs_xy_b=o['b'], obs_psi=math.radians(o['c_deg']),
                     obs_psi_e=math.radians(o['e_deg']),
                     max_dist=max_dist or cfg['look']['max_dist'])

@@ -29,7 +29,7 @@ control:
   max_drive: 0.75
   undershoot_k: 0.03
   undershoot_c: 0.03     # HW4 fast
-  drive_gain: 1.2        # F7: real drive / commanded (HW3, HW4 fast: drives 15-20 % long); check in E4
+  drive_gain: 1.08       # real drive / commanded. Robot run 11-30: 1.2 drove ~0.9 of plan
   undershoot_min: 0.3
   min_split_deg: 45.0
   fine_max_deg: 0.0
