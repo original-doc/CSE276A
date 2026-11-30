@@ -18,6 +18,11 @@ look:
   min_dist: 0.25
   max_dist: 3.5
   max_oblique_deg: 60.0
+  # robot run 11-30: 9-10 frames per look, 21 % of looks used no tag. Wait extend_s more
+  # (max_extends times) while < want_tags accepted and frames are missing.
+  extend_s: 0.5
+  max_extends: 1
+  want_tags: 2
 
 control:
   max_iters: 15

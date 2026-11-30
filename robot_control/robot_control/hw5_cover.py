@@ -8,6 +8,7 @@ the tags and the start. Logs go to HW5/logs/run_<time>/; replay them on the Mac 
 HW5/plot_cover.py and HW5/animate_cover.py.
 """
 import os
+import statistics
 import time
 
 import yaml
@@ -18,7 +19,7 @@ from robot_control.hw2_nav import PosePublisher, spin_in_background
 from robot_control.ol_model import Calibration, DEFAULT_CALIB_DIR, ModelError
 from robot_control.stop_look import NavigationHalt
 from robot_control.tag_listener import TagListener
-from robot_control.tag_obs import filter_window
+from robot_control.tag_obs import look_window
 
 SRC = '~/ros2_ws/src/CSE276A'
 DEFAULT_WORLD = f'{SRC}/robot_control/config/hw5/world.yaml'
@@ -62,14 +63,14 @@ class Hw5CoverNode(ol_node.MotorNode):
               f'drive_gain: {self.sess.params.drive_gain}')
 
     def look(self):
-        """Stand still for one window and return the averaged tag observations."""
-        look_cfg = self.cfg['look']
+        """Stand still for one window (longer when frames are missing); averaged tags."""
         since = self.tags.now()
-        time.sleep(look_cfg['window_s'])
-        raw, _ = self.tags.collect(since)
-        accepted, rejected = filter_window(raw, self.ids, look_cfg)
+        accepted, rejected, raw, lat, ext = look_window(
+            lambda: self.tags.collect(since), time.sleep, self.ids, self.cfg['look'])
         seen = ', '.join(f'{i}@{o.dist:.2f}m' for i, o in sorted(accepted.items()))
-        self.sess.say(f'  look: {len(raw)} frames, tags [{seen}]'
+        lat_s = f', latency {statistics.median(lat):.2f} s' if lat else ''
+        self.sess.say(f'  look: {len(raw)} frames{lat_s}'
+                      + (f', extended x{ext}' if ext else '') + f', tags [{seen}]'
                       + (f', rejected {rejected}' if rejected else ''))
         return accepted, rejected
 

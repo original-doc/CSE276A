@@ -99,3 +99,31 @@ def filter_window(raw, known_ids, limits):
     for tag_id in accepted:
         rejected.pop(tag_id, None)      # some frames were out of range, enough were fine
     return accepted, rejected
+
+
+def needs_more_frames(raw, accepted, rejected, want_tags):
+    """Fewer than want_tags accepted, and frames are missing (none at all, or a tag short)."""
+    if len(accepted) >= want_tags:
+        return False
+    return not raw or any(r.startswith('only ') for r in rejected.values())
+
+
+def look_window(collect, wait, known_ids, limits):
+    """Wait one window, extending it while frames are missing (HW5 run 11-30: a look
+    got 9-10 frames, and 21 % of looks used no tag).
+
+    collect() -> (raw frames since the look started, latencies s); wait(s) sleeps.
+    limits: `look:` of nav.yaml; extend_s / max_extends / want_tags are optional.
+    Returns (accepted, rejected, raw, latencies, extends).
+    """
+    wait(limits['window_s'])
+    extends = 0
+    while True:
+        raw, latencies = collect()
+        accepted, rejected = filter_window(raw, known_ids, limits)
+        if (extends >= int(limits.get('max_extends', 0))
+                or not needs_more_frames(raw, accepted, rejected,
+                                         int(limits.get('want_tags', 1)))):
+            return accepted, rejected, raw, latencies, extends
+        wait(float(limits['extend_s']))
+        extends += 1

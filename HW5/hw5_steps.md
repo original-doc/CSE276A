@@ -198,6 +198,7 @@ What the output means:
 | line | meaning |
 |---|---|
 | `=== 22 lanes along x, ...; margins ...` | the lane plan |
+| `look: 18 frames, latency 0.21 s, extended x1, tags [3@1.07m], rejected {...}` | one look: frames received, median detection latency, window extended by `extend_s` (tags short of frames), tags used, tags rejected and why |
 | `[k] sweep: drive 0.800 pass 3 (#41) \| est ... cov 23.4 % tags [...]` | step k: winning behavior, its move, the goal (`pass` = along the lane, `end` = lane end, then turn to the next lane), estimate, coverage, tags used |
 | `[k] patch: ...` | driving a patch segment over a hole (after the lanes) |
 | `[k] localize: spin ... search tag 7` | σ too large or no tags for 3 looks: turn toward a tag and look |
@@ -225,6 +226,7 @@ Tunables in `nav.yaml`:
 | `cover: exec: guard_overshoot` / `guard_angle_deg` | `0.25` / `6` | fence check margin |
 | `behaviors: localize` | enter 0.08 m / 8°, exit 0.05 m / 5° | when Localize starts / stops |
 | `look: max_dist` | `3.5` m | farthest tag used (step 3) |
+| `look: extend_s` / `max_extends` / `want_tags` | `0.5` s / `1` / `2` | wait longer when fewer than `want_tags` tags were accepted and frames are missing |
 
 The terminal output of `hw5_cover` is also saved to `HW5/logs/run_<time>/console.txt`.
 

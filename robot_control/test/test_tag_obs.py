@@ -6,7 +6,8 @@ from robot_control.landmark_map import Landmark
 from robot_control.localize import pose_from_tag, tag_from_pose
 from robot_control.se2 import Pose2, to_child, wrap_angle
 from robot_control.tag_obs import (
-    aggregate, is_usable, make_obs, obs_from_transform, summarize,
+    aggregate, is_usable, look_window, make_obs, needs_more_frames, obs_from_transform,
+    summarize,
 )
 
 
@@ -89,6 +90,64 @@ def test_aggregate_splits_ids():
     accepted, rejected = aggregate(frames)
     assert list(accepted) == [0]
     assert list(rejected) == [2]
+
+
+LOOK = {'window_s': 1.0, 'min_count': 3, 'max_spread': 0.02, 'min_dist': 0.25,
+        'max_dist': 3.5, 'max_oblique_deg': 60.0, 'extend_s': 0.5, 'max_extends': 1,
+        'want_tags': 2}
+
+
+def frames(tag_id, n, t0=0):
+    return [make_obs(tag_id, t0 + t, 1.0, 0.0, math.pi) for t in range(n)]
+
+
+def test_needs_more_frames():
+    acc, rej = aggregate(frames(0, 4) + frames(1, 2))
+    assert needs_more_frames(frames(0, 4), acc, rej, 2)        # tag 1 short of frames
+    assert not needs_more_frames(frames(0, 4), acc, rej, 1)    # one tag is enough
+    assert needs_more_frames([], {}, {}, 2)                    # nothing came in
+    assert not needs_more_frames(frames(0, 4), acc, {}, 2)     # nothing missing
+    assert not needs_more_frames([], {}, {}, 0)
+
+
+class FakeTags:
+    """Frames arrive over time: collect() returns those in by the time waited so far."""
+
+    def __init__(self, arrivals):
+        self.arrivals, self.t, self.waits = arrivals, 0.0, []
+
+    def wait(self, s):
+        self.waits.append(s)
+        self.t += s
+
+    def collect(self):
+        return [o for at, o in self.arrivals if at <= self.t], [0.3]
+
+
+def test_look_window_extends_once_for_a_tag_short_of_frames():
+    # run 11-30 step 175: tags 3, 4, 5 with 2 frames each -> no tag, Localize
+    late = [(0.8, o) for o in frames(3, 2) + frames(4, 2)] + \
+        [(1.3, o) for o in frames(3, 2, 10) + frames(4, 2, 10)]
+    tags = FakeTags(late)
+    acc, rej, raw, lat, ext = look_window(tags.collect, tags.wait, {3, 4}, LOOK)
+    assert tags.waits == [1.0, 0.5] and ext == 1
+    assert sorted(acc) == [3, 4] and not rej and len(raw) == 8 and lat == [0.3]
+
+
+def test_look_window_no_extension_when_enough():
+    tags = FakeTags([(0.5, o) for o in frames(3, 4) + frames(4, 4) + frames(5, 1)])
+    acc, rej, *_, ext = look_window(tags.collect, tags.wait, {3, 4, 5}, LOOK)
+    assert tags.waits == [1.0] and ext == 0 and sorted(acc) == [3, 4] and 5 in rej
+
+
+def test_look_window_extends_at_most_max_extends():
+    tags = FakeTags([])
+    *_, ext = look_window(tags.collect, tags.wait, {3}, {**LOOK, 'max_extends': 2})
+    assert tags.waits == [1.0, 0.5, 0.5] and ext == 2
+    tags = FakeTags([])
+    no_keys = {k: v for k, v in LOOK.items() if k not in ('extend_s', 'max_extends')}
+    *_, ext = look_window(tags.collect, tags.wait, {3}, no_keys)   # HW2-HW4 configs
+    assert tags.waits == [1.0] and ext == 0
 
 
 @pytest.mark.parametrize('robot', [Pose2(1.0, 0.0, 0.0), Pose2(0.2, -0.3, 0.4),
