@@ -44,7 +44,7 @@ class Hw5CoverNode(ol_node.MotorNode):
         self.log_root = os.path.expanduser(self.param('log_dir', DEFAULT_LOG_DIR))
         self.dry_run = bool(self.param('dry_run', False))
         self.z_sign = int(self.param('tag_z_sign', 1))
-        self.settle_s = self.float_param('settle_s', 1.0)
+        self.settle_s = self.float_param('settle_s', 0.5)   # run 11-30: 1.0 too slow
         self.run_ = self.runner(self.settle_s)
         self.opts = CoverOptions(max_lanes=int(self.param('max_lanes', 0)))
         self.cfg = load_yaml(self.paths['nav_config'])

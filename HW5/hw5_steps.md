@@ -138,6 +138,9 @@ Watch:
 - how close the body gets to the tags (should never touch)
 - `localize` lines: only after long drives or when few tags are seen, not after every step
 - `fence` lines: a drive that would leave the fence is shortened (`drive 0.800 -> 0.512`)
+- `settle_s` 0.5 (was 1.0): if looks often reject tags as `unstable`, or the estimate jumps
+  after spins, the robot is still moving when the look starts. Go back with `settle_s:=1.0`.
+  Count them on the Mac: `grep -c unstable HW5/logs/run_<time>/console.txt` (first run: 1)
 
 **Check `drive_gain` (1.08).** The robot drives about 8 % farther than commanded on this floor,
 so a planned 0.8 m drive is sent as 0.741 m. Two ways to check it:
@@ -164,8 +167,9 @@ If the real distance is off, set `control: drive_gain` in `nav.yaml` to
 
 ## 6. Full run (E5)
 
-Charge the battery first. A full run takes about 19–21 min (simulation: ~12 min with 1 s per look and no
-settle time, the robot adds `settle_s` and slower looks).
+Charge the battery first. A full run takes about 17 min. The first run (11-30) took 21 min
+with `settle_s` 1.0 and `drive_gain` 1.2. Robot time ≈ simulated time + 0.7 s per step
+(`settle_s` plus slower looks).
 ```bash
 ros2 launch robot_control hw5_launch.py
 ```
@@ -180,7 +184,7 @@ Launch arguments (defaults):
 | `max_lanes` | `0` (0 = all lanes + patching, k > 0 = only k lanes, no patching) |
 | `floor` | `study_wood2_hw2_ext` |
 | `tag_z_sign` | `1` |
-| `settle_s` | `1.0` (wait after each motion before the look) |
+| `settle_s` | `0.5` (wait after each motion before the look, was 1.0) |
 
 Separate terminals instead (restart only the runner):
 ```bash

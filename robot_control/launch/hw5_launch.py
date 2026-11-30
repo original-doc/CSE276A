@@ -1,7 +1,7 @@
 """HW5 run: perception (12 tags outside the arena) + motor_control + hw5_cover.
 
 ros2 launch robot_control hw5_launch.py [dry_run:=true] [max_lanes:=3]
-    [floor:=study_wood2_hw2_ext] [tag_z_sign:=1] [settle_s:=1.0]
+    [floor:=study_wood2_hw2_ext] [tag_z_sign:=1] [settle_s:=0.5]
 """
 from launch import LaunchDescription
 from launch.actions import (
@@ -18,7 +18,7 @@ PASSED = {      # launch argument -> default, passed to hw5_cover as a parameter
     'max_lanes': '0',
     'floor': 'study_wood2_hw2_ext',
     'tag_z_sign': '1',
-    'settle_s': '1.0',
+    'settle_s': '0.5',     # robot run 11-30: 1.0 s x 468 steps = 8 min of waiting
 }
 
 
