@@ -1,0 +1,17 @@
+stop_reason: target
+halted: ''
+steps: 416
+elapsed_s: 1178.54
+distance: 83.662
+counts: {drive: 182, spin: 233, look: 416}
+behaviors: {fence: 40, sweep: 237, localize: 44, patch: 94, stop: 1}
+coverage: 0.9836
+overlap: 0.5203
+coverage_before_patch: 0.9292
+patch_rounds: 1
+outside_fence_steps: 0
+final_estimate:
+  x: 1.344
+  y: 0.252
+  theta_deg: -1.16
+  sigma: [0.0332, 0.0296, 1.21]
