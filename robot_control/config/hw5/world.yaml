@@ -1,0 +1,21 @@
+# HW5 world, frame = arena (bottom-left corner origin). Sizes in m, angles in deg.
+arena: {x0: 0.0, y0: 0.0, x1: 3.0, y1: 3.0}
+obstacles: []
+robot: {length: 0.194, width: 0.168, extra: 0.0}
+margins: {r_margin: 0.0, guard_margin: 0.0}   # HW4 planners only; unused in HW5
+tag_offset: 0.15                              # tags outside the arena edge (checks / report)
+start: {x: 0.097, y: 0.084, theta_deg: 0.0}   # first lane start; already measured
+tag_size: 0.156   # measured by range tests 2026-11-06 (printed 0.166)
+landmarks:        # yaw_deg = normal pointing into the arena; measured
+  - {id: 0, x: 0.5, y: -0.15, yaw_deg: 90}
+  - {id: 1, x: 1.5, y: -0.15, yaw_deg: 90}
+  - {id: 2, x: 2.5, y: -0.15, yaw_deg: 90}
+  - {id: 3, x: 3.15, y: 0.5, yaw_deg: 180}
+  - {id: 4, x: 3.15, y: 1.5, yaw_deg: 180}
+  - {id: 5, x: 3.15, y: 2.5, yaw_deg: 180}
+  - {id: 6, x: 2.5, y: 3.15, yaw_deg: -90}
+  - {id: 7, x: 1.5, y: 3.15, yaw_deg: -90}
+  - {id: 8, x: 0.5, y: 3.15, yaw_deg: -90}
+  - {id: 9, x: -0.15, y: 2.5, yaw_deg: 0}
+  - {id: 10, x: -0.15, y: 1.5, yaw_deg: 0}
+  - {id: 11, x: -0.15, y: 0.5, yaw_deg: 0}

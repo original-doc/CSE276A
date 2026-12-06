@@ -37,6 +37,7 @@ class NavParams:
     coarse_min: float = 0.0     # rad, smallest calibrated coarse spin; 0 = off (HW2)
     near_dist: float = 0.0      # m, near the goal skip big aligning turns; 0 = off (HW2)
     near_turn: float = math.pi  # rad, "big" aligning turn within near_dist
+    drive_gain: float = 1.0     # real / commanded drive length (HW5); commands are divided by it
 
 
 def params_from_config(cfg):
@@ -55,7 +56,8 @@ def params_from_config(cfg):
         undershoot_c=float(c['undershoot_c']), undershoot_min=float(c['undershoot_min']),
         drive_levels=tuple(lv['drive']), spin_levels=tuple(lv['spin']),
         coarse_min=r(c.get('coarse_min_deg', 0.0)), near_dist=float(c.get('near_dist', 0.0)),
-        near_turn=r(c.get('near_turn_deg', 180.0)))
+        near_turn=r(c.get('near_turn_deg', 180.0)),
+        drive_gain=float(c.get('drive_gain', 1.0)))
 
 
 @dataclass(frozen=True)
@@ -212,8 +214,15 @@ def move_to_primitive(move):
     return 'spin', 'ccw' if move.value > 0 else 'cw', math.degrees(abs(move.value))
 
 
+def commanded(move, p):
+    """The move to send so that the robot really makes `move` (drive_gain)."""
+    if move.kind == 'drive' and p.drive_gain != 1.0:
+        return Move('drive', move.value / p.drive_gain)
+    return move
+
+
 def to_step(move, calib, p):
-    kind, direction, amount = move_to_primitive(move)
+    kind, direction, amount = move_to_primitive(commanded(move, p))
     levels = p.drive_levels if kind == 'drive' else p.spin_levels
     # The fine spin level is calibrated only for short pulses.  Extrapolating
     # it to medium turns produced e.g. 39 deg at cmd 0.25 with T=2.05 s and a
@@ -225,16 +234,16 @@ def to_step(move, calib, p):
 
 def below_min_step(move, calib, p):
     """True when the move is smaller than any calibrated level can make."""
-    kind, direction, amount = move_to_primitive(move)
+    kind, direction, amount = move_to_primitive(commanded(move, p))
     smallest = min_step(calib, kind, direction,
                         p.drive_levels if kind == 'drive' else p.spin_levels)
     return smallest is not None and amount < smallest
 
 
-def step_motion(step):
-    """Executed Step -> Move with its nominal (signed, SI) amount."""
+def step_motion(step, drive_gain=1.0):
+    """Executed Step -> Move it is expected to make (signed, SI; drives times drive_gain)."""
     if step.kind == 'drive':
-        return Move('drive', step.amount)
+        return Move('drive', step.amount * drive_gain)
     sign = 1.0 if step.dir == 'ccw' else -1.0
     return Move('spin', sign * math.radians(step.amount))
 
@@ -317,7 +326,7 @@ class Navigator:
         if self.guard is not None and move.kind == 'drive' and not self.guard(before, move):
             raise Replan(before, move)
         timing = self.execute(step)
-        self.predict(step_motion(step))
+        self.predict(step_motion(step, self.p.drive_gain))
         self.log.on_step(goal_index, step, before, self.pose(),
                          self.estimator.pose_cov(), timing)
         return step

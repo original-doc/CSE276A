@@ -1,6 +1,7 @@
-"""HW4 world: arena, box obstacles, robot size and 2-D geometry helpers (no ROS).
+"""World: arena, box obstacles, robot size and 2-D geometry helpers (no ROS).
 
-Frame = arena (bottom-left corner origin), as in HW3. Format: config/hw4/world.yaml.
+Frame = arena (bottom-left corner origin), as in HW3.
+Format: config/hw4/world.yaml (HW4), config/hw5/world.yaml (HW5: no goal, tag_offset).
 """
 import math
 from dataclasses import dataclass
@@ -72,7 +73,8 @@ class World:
     robot: RobotSize
     margins: Margins
     start: Pose2
-    goal: tuple             # (x, y)
+    goal: tuple = None      # (x, y); None in HW5 (coverage has no goal)
+    tag_offset: float = 0.0  # m, tags outside the arena edge (HW5 checks / report)
 
     @property
     def r_robot(self):
@@ -201,7 +203,7 @@ def parse_world(data):
                  for o in data.get('obstacles') or []]
     landmarks = parse_map(data)
     check_obstacle_tags(obstacles, landmarks)
-    s, g = data['start'], data['goal']
+    s, g = data['start'], data.get('goal')
     return World(
         arena=arena,
         obstacles=obstacles,
@@ -209,7 +211,8 @@ def parse_world(data):
         robot=RobotSize(**data['robot']),
         margins=Margins(**data['margins']),
         start=Pose2(float(s['x']), float(s['y']), math.radians(float(s['theta_deg']))),
-        goal=(float(g['x']), float(g['y'])),
+        goal=None if g is None else (float(g['x']), float(g['y'])),
+        tag_offset=float(data.get('tag_offset', 0.0)),
     )
 
 

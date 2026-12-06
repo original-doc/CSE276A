@@ -1,0 +1,1253 @@
+log: /home/ubuntu/ros2_ws/src/CSE276A/HW5/logs/run_20261130_024858
+=== 22 lanes along x, 61.73 m, 110 waypoints; margins straight 0.150, lane_end 0.150, corner_spin 0.106, worst 0.052
+starting in 3...
+starting in 2...
+starting in 1...
+  look: 40 frames, tags [0@0.47m, 3@3.13m, 4@3.43m], rejected {5: 'out of range (d 3.90 m, oblique 38 deg)'}
+[1] fence: Move(kind='drive', value=0.524534441153993) sweep: drive 0.704 -> 0.525 | est (+0.095, +0.088, +0.9 deg) cov 0.4 % tags [0, 3, 4]
+  drive fwd   0.486 m   cmd 0.30  T 1.29 s  !! T = 1.29 s outside calibrated 2-4 s
+  look: 36 frames, tags [3@2.58m, 4@2.91m, 5@3.45m], rejected {1: 'out of range (d 0.93 m, oblique 72 deg)'}
+[2] sweep: Move(kind='drive', value=0.19378545072978323) pass 0 (#1) | est (+0.603, +0.098, +4.5 deg) cov 1.3 % tags [3, 4, 5]
+  drive fwd   0.179 m   cmd 0.30  T 0.51 s  !! T = 0.51 s outside calibrated 2-4 s
+  look: 36 frames, tags [3@2.38m, 4@2.73m, 5@3.30m], rejected {1: 'out of range (d 0.75 m, oblique 66 deg)'}
+[3] sweep: Move(kind='drive', value=0.6960790451471757) pass 0 (#2) | est (+0.797, +0.116, +5.9 deg) cov 1.7 % tags [3, 4, 5]
+  drive fwd   0.645 m   cmd 0.30  T 1.69 s
+  look: 16 frames, tags [3@1.67m, 4@2.09m]
+[4] sweep: Move(kind='spin', value=-0.3131797749100541) pass 0 (#3) | est (+1.508, +0.192, +9.1 deg) cov 3.0 % tags [3, 4]
+  spin  cw   17.944 deg cmd 0.35  T 0.20 s
+  look: 9 frames, tags [3@1.67m]
+[5] fence: Move(kind='drive', value=0.3370748809187537) sweep: drive 0.694 -> 0.337 | est (+1.509, +0.189, -16.1 deg) cov 3.0 % tags [3]
+  drive fwd   0.312 m   cmd 0.30  T 0.85 s  !! T = 0.85 s outside calibrated 2-4 s
+  look: 9 frames, tags [3@1.38m]
+[6] sweep: Move(kind='spin', value=0.23348449437092544) pass 0 (#3) | est (+1.835, +0.095, -15.1 deg) cov 3.7 % tags [3]
+  spin  ccw  13.378 deg cmd 0.35  T 0.14 s  !! pulse T = 0.14 s outside fitted 0.241-0.74 s
+  look: 9 frames, tags [3@1.38m]
+[7] sweep: Move(kind='drive', value=0.36657673600994) pass 0 (#3) | est (+1.835, +0.090, -0.9 deg) cov 3.7 % tags [3]
+  drive fwd   0.339 m   cmd 0.30  T 0.92 s  !! T = 0.92 s outside calibrated 2-4 s
+  look: 10 frames, tags [3@1.04m]
+[8] fence: Move(kind='drive', value=0.3784823704341803) sweep: drive 0.652 -> 0.378 | est (+2.200, +0.080, -0.0 deg) cov 4.4 % tags [3]
+  drive fwd   0.350 m   cmd 0.30  T 0.95 s  !! T = 0.95 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[9] localize: Move(kind='spin', value=0.63509348776643) search tag 3 | est (+2.579, +0.080, -0.0 deg) cov 5.1 % tags []
+  spin  ccw  36.388 deg cmd 0.35  T 0.29 s
+  look: 9 frames, tags [3@0.68m]
+[10] sweep: Move(kind='spin', value=-0.6821649315308496) end 0 (#4) | est (+2.616, +0.080, +39.9 deg) cov 5.1 % tags [3]
+  spin  cw   39.085 deg cmd 0.35  T 0.32 s
+  look: 0 frames, tags []
+[11] fence: Move(kind='drive', value=0.2834451917441359) sweep: drive 0.287 -> 0.283 | est (+2.616, +0.080, +0.8 deg) cov 5.1 % tags []
+  drive fwd   0.262 m   cmd 0.30  T 0.72 s  !! T = 0.72 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[12] sweep: Move(kind='spin', value=1.5564075498403844) end 0 (#4) | est (+2.899, +0.084, +0.8 deg) cov 5.6 % tags []
+  spin  ccw  89.176 deg cmd 0.35  T 0.63 s
+  look: 27 frames, tags [6@3.12m, 7@3.40m], rejected {3: 'out of range (d 0.53 m, oblique 61 deg)'}
+[13] sweep: Move(kind='spin', value=0.245764233805438) end 0 (#4) | est (+2.910, +0.064, +75.9 deg) cov 5.6 % tags [6, 7]
+  spin  ccw  14.081 deg cmd 0.35  T 0.14 s  !! pulse T = 0.14 s outside fitted 0.241-0.74 s
+  look: 36 frames, tags [6@3.13m, 7@3.43m], rejected {3: 'out of range (d 0.53 m, oblique 61 deg)', 8: 'out of range (d 3.92 m, oblique 37 deg)'}
+[14] sweep: Move(kind='drive', value=0.15882001962370057) start 1 (#5) | est (+2.918, +0.059, +87.7 deg) cov 5.6 % tags [6, 7]
+  drive fwd   0.147 m   cmd 0.30  T 0.43 s  !! T = 0.43 s outside calibrated 2-4 s
+  look: 24 frames, tags [6@2.98m, 7@3.29m], rejected {8: 'out of range (d 3.81 m, oblique 39 deg)'}
+[15] sweep: Move(kind='spin', value=1.6133871991225732) start 1 (#5) | est (+2.932, +0.212, +87.6 deg) cov 5.9 % tags [6, 7]
+  spin  ccw  92.440 deg cmd 0.35  T 0.65 s
+  look: 20 frames, tags [11@3.10m], rejected {8: 'out of range (d 3.90 m, oblique 40 deg)'}
+[16] sweep: Move(kind='spin', value=0.2238094087158915) start 1 (#5) | est (+2.932, +0.212, +167.2 deg) cov 5.9 % tags [11]
+  spin  ccw  12.823 deg cmd 0.35  T 0.14 s  !! pulse T = 0.14 s outside fitted 0.241-0.74 s
+  look: 9 frames, tags [11@3.11m]
+[17] sweep: Move(kind='drive', value=0.7351286725124231) pass 1 (#6) | est (+2.937, +0.219, -178.5 deg) cov 5.9 % tags [11]
+  drive fwd   0.681 m   cmd 0.30  T 1.78 s
+  look: 18 frames, tags [11@2.39m], rejected {1: 'out of range (d 0.75 m, oblique 64 deg)', 10: 'only 2 frames'}
+[18] sweep: Move(kind='drive', value=0.7182774147890424) pass 1 (#7) | est (+2.220, +0.197, -177.5 deg) cov 7.0 % tags [11]
+  drive fwd   0.665 m   cmd 0.30  T 1.74 s
+  look: 10 frames, tags [11@1.69m]
+[19] sweep: Move(kind='spin', value=-0.24697690228397473) pass 1 (#8) | est (+1.494, +0.144, -172.0 deg) cov 7.4 % tags [11]
+  spin  cw   14.151 deg cmd 0.35  T 0.18 s
+  look: 13 frames, tags [11@1.67m], rejected {0: 'out of range (d 1.01 m, oblique 74 deg)'}
+[20] sweep: Move(kind='drive', value=0.6948247816000882) pass 1 (#8) | est (+1.490, +0.144, +171.0 deg) cov 7.4 % tags [11]
+  drive fwd   0.643 m   cmd 0.30  T 1.69 s
+  look: 9 frames, tags [11@0.95m]
+[21] fence: Move(kind='drive', value=0.5838206984758125) sweep: drive 0.609 -> 0.584 | est (+0.760, +0.236, +175.5 deg) cov 7.9 % tags [11]
+  drive fwd   0.541 m   cmd 0.30  T 1.43 s  !! T = 1.43 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[22] localize: Move(kind='spin', value=-0.5084624165158029) search tag 11 | est (+0.178, +0.282, +175.5 deg) cov 9.0 % tags []
+  spin  cw   29.133 deg cmd 0.35  T 0.26 s
+  look: 10 frames, tags [11@0.39m]
+[23] sweep: Move(kind='spin', value=1.2750795861355684) end 1 (#9) | est (+0.163, +0.275, +147.1 deg) cov 9.0 % tags [11]
+  spin  ccw  73.057 deg cmd 0.35  T 0.53 s
+  look: 0 frames, tags []
+[24] sweep: Move(kind='drive', value=0.086765667822025) end 1 (#9) | est (+0.163, +0.275, -139.8 deg) cov 9.0 % tags []
+  drive fwd   0.080 m   cmd 0.30  T 0.26 s  !! T = 0.26 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[25] sweep: Move(kind='spin', value=-2.27177818268554) end 1 (#9) | est (+0.097, +0.219, -139.8 deg) cov 9.1 % tags []
+  spin  cw  130.163 deg cmd 0.35  T 0.83 s  !! pulse T = 0.83 s outside fitted 0.222-0.579 s
+  look: 18 frames, tags [7@3.32m, 8@3.01m]
+[26] sweep: Move(kind='drive', value=0.14347653399187266) start 2 (#10) | est (+0.100, +0.210, +96.1 deg) cov 9.1 % tags [8, 7]
+  drive fwd   0.133 m   cmd 0.30  T 0.40 s  !! T = 0.40 s outside calibrated 2-4 s
+  look: 16 frames, tags [7@3.17m, 8@2.86m]
+[27] sweep: Move(kind='spin', value=-1.6808747242184203) start 2 (#10) | est (+0.083, +0.342, +96.3 deg) cov 9.3 % tags [8, 7]
+  spin  cw   96.307 deg cmd 0.35  T 0.64 s
+  look: 37 frames, tags [3@3.11m, 4@3.31m], rejected {1: 'out of range (d 1.56 m, oblique 68 deg)', 5: 'out of range (d 3.74 m, oblique 35 deg)', 6: 'out of range (d 3.63 m, oblique 39 deg)'}
+[28] sweep: Move(kind='drive', value=0.713693668428295) pass 2 (#11) | est (+0.079, +0.342, +8.5 deg) cov 9.3 % tags [3, 4]
+  drive fwd   0.661 m   cmd 0.30  T 1.73 s
+  look: 27 frames, tags [3@2.39m, 4@2.58m, 5@3.08m]
+[29] sweep: Move(kind='spin', value=-0.35688670375729203) pass 2 (#12) | est (+0.779, +0.453, +12.6 deg) cov 10.4 % tags [3, 4, 5]
+  spin  cw   20.448 deg cmd 0.35  T 0.21 s
+  look: 27 frames, tags [1@0.98m, 3@2.38m, 4@2.58m]
+[30] sweep: Move(kind='drive', value=0.75) pass 2 (#12) | est (+0.757, +0.478, -10.7 deg) cov 10.4 % tags [1, 3, 4]
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 10 frames, tags [3@1.63m]
+[31] sweep: Move(kind='spin', value=0.1498491373396142) pass 2 (#13) | est (+1.523, +0.334, -6.9 deg) cov 11.8 % tags [3]
+  spin  ccw   8.586 deg cmd 0.35  T 0.11 s  !! pulse T = 0.11 s outside fitted 0.241-0.74 s
+  look: 20 frames, tags [3@1.63m, 4@1.98m]
+[32] sweep: Move(kind='drive', value=0.6746487809958338) pass 2 (#13) | est (+1.527, +0.334, +2.5 deg) cov 11.8 % tags [3, 4]
+  drive fwd   0.625 m   cmd 0.30  T 1.64 s
+  look: 9 frames, tags [3@0.93m]
+[33] fence: Move(kind='drive', value=0.5961116125415895) sweep: drive 0.623 -> 0.596 | est (+2.225, +0.368, +5.9 deg) cov 13.2 % tags [3]
+  drive fwd   0.552 m   cmd 0.30  T 1.46 s  !! T = 1.46 s outside calibrated 2-4 s
+  look: 10 frames, tags [3@0.34m]
+[34] sweep: Move(kind='spin', value=-0.9007107206347461) end 2 (#14) | est (+2.822, +0.430, +8.4 deg) cov 14.3 % tags [3]
+  spin  cw   51.607 deg cmd 0.35  T 0.39 s
+  look: 0 frames, tags []
+[35] localize: Move(kind='spin', value=0.9660260281757624) search tag 3 | est (+2.822, +0.430, -43.2 deg) cov 14.3 % tags []
+  spin  ccw  55.349 deg cmd 0.35  T 0.41 s
+  look: 9 frames, tags [3@0.34m]
+[36] sweep: Move(kind='spin', value=-0.8448354974464283) end 2 (#14) | est (+2.820, +0.422, +8.9 deg) cov 14.3 % tags [3]
+  spin  cw   48.406 deg cmd 0.35  T 0.37 s
+  look: 0 frames, tags []
+[37] sweep: Move(kind='drive', value=0.10759525619856987) end 2 (#14) | est (+2.820, +0.422, -39.5 deg) cov 14.3 % tags []
+  drive fwd   0.100 m   cmd 0.30  T 0.31 s  !! T = 0.31 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[38] sweep: Move(kind='spin', value=2.260442671724451) end 2 (#14) | est (+2.903, +0.354, -39.5 deg) cov 14.4 % tags []
+  spin  ccw 129.514 deg cmd 0.35  T 0.90 s  !! pulse T = 0.90 s outside fitted 0.241-0.74 s
+  look: 8 frames, tags [6@2.83m]
+[39] sweep: Move(kind='spin', value=0.41923593705400775) end 2 (#14) | est (+2.897, +0.346, +66.0 deg) cov 14.4 % tags [6]
+  spin  ccw  24.020 deg cmd 0.35  T 0.21 s
+  look: 27 frames, tags [6@2.84m, 7@3.17m], rejected {8: 'out of range (d 3.71 m, oblique 41 deg)'}
+[40] sweep: Move(kind='drive', value=0.14522710298974173) start 3 (#15) | est (+2.901, +0.343, +88.0 deg) cov 14.4 % tags [6, 7]
+  drive fwd   0.134 m   cmd 0.30  T 0.40 s  !! T = 0.40 s outside calibrated 2-4 s
+  look: 18 frames, tags [6@2.70m, 7@3.04m]
+[41] sweep: Move(kind='spin', value=1.5972929231966726) start 3 (#15) | est (+2.907, +0.481, +88.5 deg) cov 14.6 % tags [6, 7]
+  spin  ccw  91.518 deg cmd 0.35  T 0.65 s
+  look: 18 frames, tags [11@3.10m], rejected {8: 'out of range (d 3.68 m, oblique 43 deg)'}
+[42] sweep: Move(kind='spin', value=0.24392892121871235) start 3 (#15) | est (+2.910, +0.480, +166.0 deg) cov 14.6 % tags [11]
+  spin  ccw  13.976 deg cmd 0.35  T 0.14 s  !! pulse T = 0.14 s outside fitted 0.241-0.74 s
+  look: 9 frames, tags [11@3.09m]
+[43] sweep: Move(kind='drive', value=0.7090616586249316) pass 3 (#16) | est (+2.911, +0.480, -177.9 deg) cov 14.6 % tags [11]
+  drive fwd   0.657 m   cmd 0.30  T 1.72 s
+  look: 20 frames, tags [1@0.89m, 11@2.37m]
+[44] sweep: Move(kind='spin', value=-0.18839972714705588) pass 3 (#17) | est (+2.190, +0.424, -174.6 deg) cov 15.1 % tags [1, 11]
+  spin  cw   10.795 deg cmd 0.35  T 0.16 s  !! pulse T = 0.16 s outside fitted 0.222-0.579 s
+  look: 10 frames, tags [11@2.36m]
+[45] sweep: Move(kind='drive', value=0.6923400818638673) pass 3 (#17) | est (+2.194, +0.420, +167.5 deg) cov 15.1 % tags [11]
+  drive fwd   0.641 m   cmd 0.30  T 1.68 s
+  look: 11 frames, tags [11@1.69m], rejected {10: 'only 1 frames'}
+[46] sweep: Move(kind='spin', value=0.22317348734699483) pass 3 (#18) | est (+1.537, +0.554, +172.3 deg) cov 16.1 % tags [11]
+  spin  ccw  12.787 deg cmd 0.35  T 0.14 s  !! pulse T = 0.14 s outside fitted 0.241-0.74 s
+  look: 20 frames, tags [0@1.25m, 11@1.69m]
+[47] sweep: Move(kind='drive', value=0.7423158989860601) pass 3 (#18) | est (+1.540, +0.549, -178.7 deg) cov 16.1 % tags [0, 11]
+  drive fwd   0.687 m   cmd 0.30  T 1.80 s
+  look: 8 frames, tags [11@0.92m]
+[48] fence: Move(kind='drive', value=0.5954358038999804) sweep: drive 0.627 -> 0.595 | est (+0.774, +0.519, -175.6 deg) cov 17.1 % tags [11]
+  drive fwd   0.551 m   cmd 0.30  T 1.45 s  !! T = 1.45 s outside calibrated 2-4 s
+  look: 9 frames, tags [11@0.33m]
+[49] sweep: Move(kind='spin', value=-0.4961250377270279) end 3 (#19) | est (+0.173, +0.456, -174.4 deg) cov 17.6 % tags [11]
+  spin  cw   28.426 deg cmd 0.35  T 0.26 s
+  look: 10 frames, tags [11@0.33m]
+[50] sweep: Move(kind='drive', value=0.08278349983922605) end 3 (#19) | est (+0.174, +0.458, +156.3 deg) cov 17.6 % tags [11]
+  drive fwd   0.077 m   cmd 0.30  T 0.25 s  !! T = 0.25 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[51] sweep: Move(kind='spin', value=-1.1564314568548055) end 3 (#19) | est (+0.098, +0.492, +156.3 deg) cov 17.8 % tags []
+  spin  cw   66.259 deg cmd 0.35  T 0.47 s
+  look: 20 frames, tags [7@3.04m, 8@2.73m]
+[52] sweep: Move(kind='drive', value=0.13288090929225113) start 4 (#20) | est (+0.100, +0.490, +94.2 deg) cov 17.8 % tags [8, 7]
+  drive fwd   0.123 m   cmd 0.30  T 0.37 s  !! T = 0.37 s outside calibrated 2-4 s
+  look: 18 frames, tags [7@2.92m, 8@2.58m]
+[53] sweep: Move(kind='spin', value=-1.6483032508924547) start 4 (#20) | est (+0.092, +0.615, +94.4 deg) cov 18.1 % tags [8, 7]
+  spin  cw   94.441 deg cmd 0.35  T 0.63 s
+  look: 45 frames, tags [1@1.65m, 3@3.09m, 4@3.21m, 6@3.42m], rejected {5: 'out of range (d 3.58 m, oblique 32 deg)'}
+[54] sweep: Move(kind='drive', value=0.7216200236384885) pass 4 (#21) | est (+0.075, +0.630, +3.4 deg) cov 18.1 % tags [1, 3, 4, 6]
+  drive fwd   0.668 m   cmd 0.30  T 1.75 s
+  look: 27 frames, tags [3@2.35m, 4@2.46m, 5@2.92m]
+[55] sweep: Move(kind='spin', value=-0.2240062336111281) pass 4 (#22) | est (+0.816, +0.674, +8.6 deg) cov 19.4 % tags [3, 4, 5]
+  spin  cw   12.835 deg cmd 0.35  T 0.17 s  !! pulse T = 0.17 s outside fitted 0.222-0.579 s
+  look: 20 frames, tags [3@2.35m, 4@2.47m]
+[56] sweep: Move(kind='drive', value=0.6830150068072044) pass 4 (#22) | est (+0.816, +0.672, -8.7 deg) cov 19.4 % tags [3, 4]
+  drive fwd   0.632 m   cmd 0.30  T 1.66 s
+  look: 18 frames, tags [3@1.65m, 4@1.87m]
+[57] sweep: Move(kind='spin', value=0.17010217234991357) pass 4 (#23) | est (+1.510, +0.570, -5.3 deg) cov 19.9 % tags [3, 4]
+  spin  ccw   9.746 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 27 frames, tags [3@1.65m, 4@1.88m, 5@2.47m]
+[58] sweep: Move(kind='drive', value=0.6938949603686857) pass 4 (#23) | est (+1.507, +0.572, +9.2 deg) cov 19.9 % tags [3, 4, 5]
+  drive fwd   0.642 m   cmd 0.30  T 1.68 s
+  look: 18 frames, tags [3@0.95m, 4@1.22m]
+[59] sweep: Move(kind='spin', value=-0.3288205165839808) end 4 (#24) | est (+2.221, +0.701, +12.3 deg) cov 21.1 % tags [3, 4]
+  spin  cw   18.840 deg cmd 0.35  T 0.20 s
+  look: 10 frames, tags [3@0.95m]
+[60] fence: Move(kind='drive', value=0.6001739399578667) sweep: drive 0.634 -> 0.600 | est (+2.221, +0.696, -9.8 deg) cov 21.1 % tags [3]
+  drive fwd   0.556 m   cmd 0.30  T 1.47 s  !! T = 1.47 s outside calibrated 2-4 s
+  look: 8 frames, tags [3@0.31m]
+[61] sweep: Move(kind='spin', value=1.6674396537293232) end 4 (#24) | est (+2.859, +0.596, -5.5 deg) cov 22.2 % tags [3]
+  spin  ccw  95.537 deg cmd 0.35  T 0.67 s
+  look: 20 frames, tags [6@2.58m, 7@2.90m]
+[62] sweep: Move(kind='spin', value=0.17747951137083517) end 4 (#24) | est (+2.859, +0.596, +79.8 deg) cov 22.2 % tags [6, 7]
+  spin  ccw  10.169 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 30 frames, tags [6@2.57m, 7@2.92m, 8@3.50m]
+[63] sweep: Move(kind='spin', value=-0.3081560223935298) start 5 (#25) | est (+2.859, +0.596, +92.5 deg) cov 22.2 % tags [6, 7, 8]
+  spin  cw   17.656 deg cmd 0.35  T 0.20 s
+  look: 18 frames, tags [6@2.58m, 7@2.89m]
+[64] sweep: Move(kind='drive', value=0.16790399827752783) start 5 (#25) | est (+2.859, +0.596, +77.1 deg) cov 22.2 % tags [6, 7]
+  drive fwd   0.155 m   cmd 0.30  T 0.45 s  !! T = 0.45 s outside calibrated 2-4 s
+  look: 10 frames, tags [6@2.42m]
+[65] sweep: Move(kind='spin', value=1.8035002217016043) start 5 (#25) | est (+2.899, +0.765, +76.7 deg) cov 22.5 % tags [6]
+  spin  ccw 103.333 deg cmd 0.35  T 0.73 s
+  look: 27 frames, tags [7@2.83m, 8@3.49m, 11@3.12m]
+[66] sweep: Move(kind='spin', value=0.29365381646335464) start 5 (#25) | est (+2.898, +0.756, +163.2 deg) cov 22.5 % tags [7, 11, 8]
+  spin  ccw  16.825 deg cmd 0.35  T 0.16 s  !! pulse T = 0.16 s outside fitted 0.241-0.74 s
+  look: 27 frames, tags [8@3.47m, 10@3.21m, 11@3.10m]
+[67] sweep: Move(kind='drive', value=0.6973680253304867) pass 5 (#26) | est (+2.899, +0.753, +179.0 deg) cov 22.5 % tags [11, 10, 8]
+  drive fwd   0.646 m   cmd 0.30  T 1.69 s
+  look: 18 frames, tags [10@2.54m, 11@2.39m]
+[68] sweep: Move(kind='drive', value=0.7434211291756136) pass 5 (#27) | est (+2.245, +0.753, -176.1 deg) cov 23.3 % tags [11, 10]
+  drive fwd   0.688 m   cmd 0.30  T 1.80 s
+  look: 30 frames, tags [0@1.27m, 10@1.87m, 11@1.65m]
+[69] sweep: Move(kind='spin', value=-0.28474466351075556) pass 5 (#28) | est (+1.499, +0.661, -171.6 deg) cov 23.9 % tags [0, 11, 10]
+  spin  cw   16.315 deg cmd 0.35  T 0.19 s
+  look: 20 frames, tags [10@1.87m, 11@1.65m]
+[70] sweep: Move(kind='drive', value=0.7035802116811786) pass 5 (#28) | est (+1.500, +0.662, +165.5 deg) cov 23.9 % tags [11, 10]
+  drive fwd   0.651 m   cmd 0.30  T 1.71 s
+  look: 11 frames, tags [11@0.97m], rejected {10: 'only 1 frames'}
+[71] sweep: Move(kind='spin', value=0.27472202312026184) end 5 (#29) | est (+0.768, +0.836, +170.8 deg) cov 25.0 % tags [11]
+  spin  ccw  15.740 deg cmd 0.35  T 0.16 s  !! pulse T = 0.16 s outside fitted 0.241-0.74 s
+  look: 10 frames, tags [11@0.98m]
+[72] fence: Move(kind='drive', value=0.5899707819775559) sweep: drive 0.625 -> 0.590 | est (+0.767, +0.836, -173.4 deg) cov 25.0 % tags [11]
+  drive fwd   0.546 m   cmd 0.30  T 1.44 s  !! T = 1.44 s outside calibrated 2-4 s
+  look: 9 frames, tags [11@0.42m]
+[73] sweep: Move(kind='drive', value=0.08111459636232639) end 5 (#29) | est (+0.180, +0.754, -170.3 deg) cov 25.9 % tags [11]
+  drive fwd   0.075 m   cmd 0.30  T 0.25 s  !! T = 0.25 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[74] sweep: Move(kind='spin', value=-1.7401900581143348) end 5 (#29) | est (+0.100, +0.741, -170.3 deg) cov 26.0 % tags []
+  spin  cw   99.706 deg cmd 0.35  T 0.66 s
+  look: 18 frames, tags [8@2.47m], rejected {7: 'unstable (std 0.027 m)'}
+[75] sweep: Move(kind='drive', value=0.1519170667333712) start 6 (#30) | est (+0.099, +0.740, +97.4 deg) cov 26.0 % tags [8]
+  drive fwd   0.141 m   cmd 0.30  T 0.42 s  !! T = 0.42 s outside calibrated 2-4 s
+  look: 18 frames, tags [7@2.67m, 8@2.31m]
+[76] sweep: Move(kind='spin', value=-1.7130099093444988) start 6 (#30) | est (+0.079, +0.889, +98.1 deg) cov 26.2 % tags [8, 7]
+  spin  cw   98.148 deg cmd 0.35  T 0.65 s
+  look: 50 frames, tags [3@3.14m, 4@3.15m, 5@3.44m, 6@3.28m, 7@2.62m]
+[77] sweep: Move(kind='spin', value=-0.2902093852246317) start 6 (#30) | est (+0.082, +0.890, +16.6 deg) cov 26.2 % tags [7, 3, 6, 5]
+  spin  cw   16.628 deg cmd 0.35  T 0.19 s
+  look: 36 frames, tags [1@1.80m, 3@3.13m, 4@3.15m, 5@3.45m]
+[78] sweep: Move(kind='drive', value=0.7336278980960507) pass 6 (#31) | est (+0.065, +0.899, -2.1 deg) cov 26.2 % tags [1, 3, 4, 5]
+  drive fwd   0.679 m   cmd 0.30  T 1.78 s
+  look: 27 frames, tags [3@2.36m, 4@2.39m, 5@2.79m]
+[79] sweep: Move(kind='drive', value=0.6725245321333331) pass 6 (#32) | est (+0.828, +0.874, +0.8 deg) cov 26.9 % tags [3, 4, 5]
+  drive fwd   0.623 m   cmd 0.30  T 1.63 s
+  look: 30 frames, tags [3@1.70m, 4@1.74m, 5@2.24m]
+[80] sweep: Move(kind='drive', value=0.6943495491134926) pass 6 (#33) | est (+1.505, +0.893, +4.0 deg) cov 28.0 % tags [3, 4, 5]
+  drive fwd   0.643 m   cmd 0.30  T 1.69 s
+  look: 18 frames, tags [3@1.04m, 4@1.06m]
+[81] sweep: Move(kind='spin', value=-0.227544212141025) end 6 (#34) | est (+2.227, +0.961, +7.3 deg) cov 29.4 % tags [3, 4]
+  spin  cw   13.037 deg cmd 0.35  T 0.17 s  !! pulse T = 0.17 s outside fitted 0.222-0.579 s
+  look: 8 frames, tags [3@1.03m]
+[82] fence: Move(kind='drive', value=0.5957924524001625) sweep: drive 0.629 -> 0.596 | est (+2.226, +0.960, -8.2 deg) cov 29.4 % tags [3]
+  drive fwd   0.552 m   cmd 0.30  T 1.45 s  !! T = 1.45 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[83] localize: Move(kind='spin', value=-0.6997323802839637) search tag 3 | est (+2.816, +0.875, -8.2 deg) cov 30.3 % tags []
+  spin  cw   40.092 deg cmd 0.35  T 0.32 s
+  look: 10 frames, tags [3@0.49m]
+[84] sweep: Move(kind='spin', value=1.2360015433696119) end 6 (#34) | est (+2.834, +0.870, -52.2 deg) cov 30.3 % tags [3]
+  spin  ccw  70.818 deg cmd 0.35  T 0.51 s
+  look: 0 frames, tags []
+[85] sweep: Move(kind='drive', value=0.07295023477452572) end 6 (#34) | est (+2.834, +0.870, +18.6 deg) cov 30.3 % tags []
+  drive fwd   0.068 m   cmd 0.30  T 0.23 s  !! T = 0.23 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[86] sweep: Move(kind='spin', value=1.2453556335362939) end 6 (#34) | est (+2.903, +0.893, +18.6 deg) cov 30.5 % tags []
+  spin  ccw  71.354 deg cmd 0.35  T 0.52 s
+  look: 9 frames, tags [6@2.31m]
+[87] sweep: Move(kind='spin', value=0.2689997548182106) end 6 (#34) | est (+2.909, +0.885, +74.6 deg) cov 30.5 % tags [6]
+  spin  ccw  15.413 deg cmd 0.35  T 0.15 s  !! pulse T = 0.15 s outside fitted 0.241-0.74 s
+  look: 18 frames, tags [6@2.31m, 7@2.69m]
+[88] sweep: Move(kind='drive', value=0.14405833900383713) start 7 (#35) | est (+2.912, +0.883, +87.5 deg) cov 30.5 % tags [6, 7]
+  drive fwd   0.133 m   cmd 0.30  T 0.40 s  !! T = 0.40 s outside calibrated 2-4 s
+  look: 27 frames, tags [6@2.17m, 7@2.57m], rejected {4: 'out of range (d 0.55 m, oblique 65 deg)'}
+[89] sweep: Move(kind='spin', value=1.609088171766098) start 7 (#35) | est (+2.920, +1.023, +87.8 deg) cov 30.7 % tags [6, 7]
+  spin  ccw  92.194 deg cmd 0.35  T 0.65 s
+  look: 27 frames, tags [8@3.31m, 10@3.16m, 11@3.14m]
+[90] sweep: Move(kind='drive', value=0.7236095403662322) pass 7 (#36) | est (+2.931, +1.026, +172.7 deg) cov 30.7 % tags [11, 10, 8]
+  drive fwd   0.670 m   cmd 0.30  T 1.75 s
+  look: 18 frames, tags [10@2.42m, 11@2.43m]
+[91] sweep: Move(kind='spin', value=0.16450817854549893) pass 7 (#37) | est (+2.223, +1.112, +177.2 deg) cov 32.0 % tags [10, 11]
+  spin  ccw   9.426 deg cmd 0.35  T 0.11 s  !! pulse T = 0.11 s outside fitted 0.241-0.74 s
+  look: 29 frames, tags [0@2.11m, 10@2.43m, 11@2.43m]
+[92] sweep: Move(kind='drive', value=0.7255845722278941) pass 7 (#37) | est (+2.221, +1.106, -174.8 deg) cov 32.0 % tags [0, 10, 11]
+  drive fwd   0.672 m   cmd 0.30  T 1.76 s
+  look: 30 frames, tags [0@1.48m, 10@1.71m, 11@1.67m]
+[93] sweep: Move(kind='spin', value=-0.21288717414028469) pass 7 (#38) | est (+1.464, +1.001, -170.1 deg) cov 33.0 % tags [0, 11, 10]
+  spin  cw   12.198 deg cmd 0.35  T 0.17 s  !! pulse T = 0.17 s outside fitted 0.222-0.579 s
+  look: 20 frames, tags [10@1.70m, 11@1.67m]
+[94] sweep: Move(kind='drive', value=0.6655484078915396) pass 7 (#38) | est (+1.464, +1.001, +175.3 deg) cov 33.0 % tags [11, 10]
+  drive fwd   0.616 m   cmd 0.30  T 1.62 s
+  look: 18 frames, tags [10@1.07m, 11@1.07m]
+[95] fence: Move(kind='drive', value=0.6183516663351721) sweep: drive 0.654 -> 0.618 | est (+0.802, +1.032, +178.1 deg) cov 34.1 % tags [10, 11]
+  drive fwd   0.573 m   cmd 0.30  T 1.51 s  !! T = 1.51 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[96] localize: Move(kind='spin', value=-0.8943999549371298) search tag 10 | est (+0.184, +1.053, +178.1 deg) cov 35.1 % tags []
+  spin  cw   51.245 deg cmd 0.35  T 0.39 s
+  look: 10 frames, tags [10@0.56m]
+[97] sweep: Move(kind='spin', value=1.0233810987115426) end 7 (#39) | est (+0.189, +1.055, +137.7 deg) cov 35.1 % tags [10]
+  spin  ccw  58.635 deg cmd 0.35  T 0.43 s
+  look: 0 frames, tags []
+[98] sweep: Move(kind='drive', value=0.09539599981230171) end 7 (#39) | est (+0.189, +1.055, -163.6 deg) cov 35.1 % tags []
+  drive fwd   0.088 m   cmd 0.30  T 0.28 s  !! T = 0.28 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[99] sweep: Move(kind='spin', value=-1.8562632728294801) end 7 (#39) | est (+0.097, +1.028, -163.6 deg) cov 35.3 % tags []
+  spin  cw  106.356 deg cmd 0.35  T 0.70 s  !! pulse T = 0.70 s outside fitted 0.222-0.579 s
+  look: 27 frames, tags [7@2.60m, 8@2.19m, 10@0.51m]
+[100] sweep: Move(kind='drive', value=0.12214363087964719) start 8 (#40) | est (+0.070, +1.041, +90.1 deg) cov 35.3 % tags [10, 8, 7]
+  drive fwd   0.113 m   cmd 0.30  T 0.35 s  !! T = 0.35 s outside calibrated 2-4 s
+  look: 18 frames, tags [7@2.48m, 8@2.05m]
+[101] sweep: Move(kind='spin', value=-1.5769106749811412) start 8 (#40) | est (+0.070, +1.152, +90.4 deg) cov 35.5 % tags [8, 7]
+  spin  cw   90.350 deg cmd 0.35  T 0.61 s
+  look: 40 frames, tags [3@3.22m, 4@3.13m, 5@3.36m, 6@3.13m, 7@2.43m]
+[102] sweep: Move(kind='spin', value=-0.2733931211041921) start 8 (#40) | est (+0.069, +1.157, +15.7 deg) cov 35.5 % tags [7, 6, 4, 3, 5]
+  spin  cw   15.664 deg cmd 0.35  T 0.19 s
+  look: 32 frames, tags [1@1.99m, 3@3.20m, 4@3.14m, 5@3.36m]
+[103] sweep: Move(kind='spin', value=0.1913260747891536) start 8 (#40) | est (+0.065, +1.164, -11.0 deg) cov 35.5 % tags [1, 4, 3, 5]
+  spin  ccw  10.962 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 45 frames, tags [1@1.99m, 3@3.20m, 4@3.13m, 5@3.36m, 6@3.10m]
+[104] sweep: Move(kind='drive', value=0.7362012807275357) pass 8 (#41) | est (+0.061, +1.167, -4.0 deg) cov 35.5 % tags [1, 6, 4, 3, 5]
+  drive fwd   0.682 m   cmd 0.30  T 1.78 s
+  look: 30 frames, tags [3@2.48m, 4@2.40m, 5@2.72m]
+[105] sweep: Move(kind='drive', value=0.7337099585442951) pass 8 (#42) | est (+0.767, +1.123, +1.0 deg) cov 36.2 % tags [4, 3, 5]
+  drive fwd   0.679 m   cmd 0.30  T 1.78 s
+  look: 24 frames, tags [3@1.78m, 4@1.65m, 5@2.07m]
+[106] sweep: Move(kind='drive', value=0.6811635534430822) pass 8 (#43) | est (+1.517, +1.155, +6.2 deg) cov 37.3 % tags [4, 3, 5]
+  drive fwd   0.631 m   cmd 0.30  T 1.65 s
+  look: 10 frames, tags [4@0.92m]
+[107] sweep: Move(kind='spin', value=-0.30065741617542063) end 8 (#44) | est (+2.266, +1.243, +10.1 deg) cov 38.5 % tags [4]
+  spin  cw   17.226 deg cmd 0.35  T 0.20 s
+  look: 18 frames, tags [3@1.19m, 4@0.92m]
+[108] fence: Move(kind='drive', value=0.5754458803070286) sweep: drive 0.604 -> 0.575 | est (+2.255, +1.261, -12.3 deg) cov 38.5 % tags [4, 3]
+  drive fwd   0.533 m   cmd 0.30  T 1.41 s  !! T = 1.41 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[109] localize: Move(kind='spin', value=1.0408851526054976) search tag 4 | est (+2.817, +1.139, -12.3 deg) cov 39.2 % tags []
+  spin  ccw  59.638 deg cmd 0.35  T 0.44 s
+  look: 10 frames, tags [4@0.48m]
+[110] sweep: Move(kind='drive', value=0.06913627786589316) end 8 (#44) | est (+2.843, +1.126, +41.4 deg) cov 39.2 % tags [4]
+  drive fwd   0.064 m   cmd 0.30  T 0.22 s  !! T = 0.22 s outside calibrated 2-4 s
+  look: 10 frames, tags [4@0.41m]
+[111] sweep: Move(kind='spin', value=0.8385560403262917) end 8 (#44) | est (+2.901, +1.174, +42.0 deg) cov 39.4 % tags [4]
+  spin  ccw  48.046 deg cmd 0.35  T 0.37 s
+  look: 18 frames, tags [4@0.42m, 6@2.01m]
+[112] sweep: Move(kind='spin', value=0.1976425838460094) end 8 (#44) | est (+2.904, +1.167, +78.7 deg) cov 39.4 % tags [4, 6]
+  spin  ccw  11.324 deg cmd 0.35  T 0.13 s  !! pulse T = 0.13 s outside fitted 0.241-0.74 s
+  look: 20 frames, tags [6@2.01m, 7@2.43m]
+[113] sweep: Move(kind='drive', value=0.1304585379592939) start 9 (#45) | est (+2.904, +1.167, +87.4 deg) cov 39.4 % tags [6, 7]
+  drive fwd   0.121 m   cmd 0.30  T 0.37 s  !! T = 0.37 s outside calibrated 2-4 s
+  look: 20 frames, tags [6@1.88m, 7@2.32m]
+[114] sweep: Move(kind='spin', value=1.6153172469777601) start 9 (#45) | est (+2.910, +1.302, +87.4 deg) cov 39.7 % tags [6, 7]
+  spin  ccw  92.551 deg cmd 0.35  T 0.66 s
+  look: 40 frames, tags [7@2.36m, 8@3.11m, 10@3.10m, 11@3.18m]
+[115] sweep: Move(kind='spin', value=0.18900535920356898) start 9 (#45) | est (+2.912, +1.296, +169.2 deg) cov 39.7 % tags [7, 10, 8, 11]
+  spin  ccw  10.829 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 30 frames, tags [8@3.10m, 10@3.10m, 11@3.19m]
+[116] sweep: Move(kind='drive', value=0.7108077198315974) pass 9 (#46) | est (+2.913, +1.296, +176.6 deg) cov 39.7 % tags [10, 8, 11]
+  drive fwd   0.658 m   cmd 0.30  T 1.72 s
+  look: 27 frames, tags [0@2.23m, 10@2.37m, 11@2.49m]
+[117] sweep: Move(kind='drive', value=0.70474133416017) pass 9 (#47) | est (+2.204, +1.330, -177.0 deg) cov 40.5 % tags [0, 10, 11]
+  drive fwd   0.653 m   cmd 0.30  T 1.71 s
+  look: 20 frames, tags [10@1.69m, 11@1.82m]
+[118] sweep: Move(kind='drive', value=0.7071390153298422) pass 9 (#48) | est (+1.514, +1.285, -172.3 deg) cov 41.4 % tags [10, 11]
+  drive fwd   0.655 m   cmd 0.30  T 1.72 s
+  look: 18 frames, tags [10@1.00m, 11@1.13m]
+[119] sweep: Move(kind='spin', value=-0.40063369142653027) end 9 (#49) | est (+0.787, +1.159, -168.4 deg) cov 42.0 % tags [10, 11]
+  spin  cw   22.955 deg cmd 0.35  T 0.23 s
+  look: 10 frames, tags [10@1.00m]
+[120] fence: Move(kind='drive', value=0.6220705895207573) sweep: drive 0.647 -> 0.622 | est (+0.788, +1.164, +161.3 deg) cov 42.0 % tags [10]
+  drive fwd   0.576 m   cmd 0.30  T 1.52 s  !! T = 1.52 s outside calibrated 2-4 s
+  look: 9 frames, tags [10@0.36m]
+[121] sweep: Move(kind='spin', value=1.0006220834392137) end 9 (#49) | est (+0.183, +1.374, +164.2 deg) cov 43.0 % tags [10]
+  spin  ccw  57.331 deg cmd 0.35  T 0.43 s
+  look: 0 frames, tags []
+[122] localize: Move(kind='spin', value=1.0519010423542217) search tag 0 | est (+0.183, +1.374, -138.5 deg) cov 43.0 % tags []
+  spin  ccw  60.269 deg cmd 0.35  T 0.45 s
+  look: 24 frames, tags [0@1.57m, 1@2.03m], rejected {11: 'out of range (d 0.93 m, oblique 70 deg)'}
+[123] sweep: Move(kind='spin', value=-0.8266669359600318) end 9 (#49) | est (+0.183, +1.375, -90.4 deg) cov 43.0 % tags [0, 1]
+  spin  cw   47.365 deg cmd 0.35  T 0.37 s
+  look: 0 frames, tags []
+[124] sweep: Move(kind='drive', value=0.11568144766288749) end 9 (#49) | est (+0.183, +1.375, -137.8 deg) cov 43.0 % tags []
+  drive fwd   0.107 m   cmd 0.30  T 0.33 s  !! T = 0.33 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[125] sweep: Move(kind='spin', value=-2.3074199524116543) end 9 (#49) | est (+0.097, +1.298, -137.8 deg) cov 43.1 % tags []
+  spin  cw  132.205 deg cmd 0.35  T 0.84 s  !! pulse T = 0.84 s outside fitted 0.222-0.579 s
+  look: 10 frames, tags [8@1.92m]
+[126] sweep: Move(kind='spin', value=-0.2778551562575142) end 9 (#49) | est (+0.099, +1.287, +105.9 deg) cov 43.1 % tags [8]
+  spin  cw   15.920 deg cmd 0.35  T 0.19 s
+  look: 20 frames, tags [7@2.36m, 8@1.91m]
+[127] sweep: Move(kind='drive', value=0.14843891651463978) start 10 (#50) | est (+0.096, +1.283, +83.7 deg) cov 43.1 % tags [8, 7]
+  drive fwd   0.137 m   cmd 0.30  T 0.41 s  !! T = 0.41 s outside calibrated 2-4 s
+  look: 18 frames, tags [7@2.22m, 8@1.75m]
+[128] sweep: Move(kind='spin', value=-1.4670828512573593) start 10 (#50) | est (+0.112, +1.434, +84.1 deg) cov 43.3 % tags [8, 7]
+  spin  cw   84.058 deg cmd 0.35  T 0.57 s
+  look: 45 frames, tags [3@3.23m, 4@3.05m, 5@3.22m, 6@2.93m, 7@2.18m]
+[129] sweep: Move(kind='spin', value=-0.30881143122690946) start 10 (#50) | est (+0.107, +1.441, +17.7 deg) cov 43.3 % tags [7, 6, 4, 5, 3]
+  spin  cw   17.694 deg cmd 0.35  T 0.20 s
+  look: 50 frames, tags [1@2.16m, 3@3.23m, 4@3.05m, 5@3.22m, 6@2.89m]
+[130] sweep: Move(kind='drive', value=0.6984569718664247) pass 10 (#51) | est (+0.096, +1.450, -7.9 deg) cov 43.3 % tags [1, 6, 4, 5, 3]
+  drive fwd   0.647 m   cmd 0.30  T 1.69 s
+  look: 24 frames, tags [3@2.52m, 4@2.34m, 5@2.58m]
+[131] sweep: Move(kind='spin', value=0.1814895305895552) pass 10 (#52) | est (+0.796, +1.356, -4.2 deg) cov 44.4 % tags [4, 3, 5]
+  spin  ccw  10.399 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 36 frames, tags [3@2.53m, 4@2.34m, 5@2.59m, 6@2.41m]
+[132] sweep: Move(kind='drive', value=0.7061949175216853) pass 10 (#52) | est (+0.797, +1.365, +4.6 deg) cov 44.4 % tags [4, 6, 3, 5]
+  drive fwd   0.654 m   cmd 0.30  T 1.71 s
+  look: 30 frames, tags [3@1.87m, 4@1.61m, 5@1.91m]
+[133] sweep: Move(kind='drive', value=0.6620200659543091) pass 10 (#53) | est (+1.533, +1.433, +8.1 deg) cov 45.7 % tags [4, 3, 5]
+  drive fwd   0.613 m   cmd 0.30  T 1.61 s
+  look: 18 frames, tags [4@0.91m, 5@1.29m]
+[134] sweep: Move(kind='spin', value=-0.372502754872991) end 10 (#54) | est (+2.235, +1.542, +12.0 deg) cov 47.0 % tags [4, 5]
+  spin  cw   21.343 deg cmd 0.35  T 0.22 s
+  look: 20 frames, tags [3@1.41m, 4@0.91m]
+[135] fence: Move(kind='drive', value=0.5994142070503444) sweep: drive 0.625 -> 0.599 | est (+2.233, +1.550, -16.4 deg) cov 47.0 % tags [4, 3]
+  drive fwd   0.555 m   cmd 0.30  T 1.46 s  !! T = 1.46 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[136] localize: Move(kind='spin', value=0.6239316271488087) search tag 4 | est (+2.808, +1.380, -16.4 deg) cov 47.9 % tags []
+  spin  ccw  35.749 deg cmd 0.35  T 0.29 s
+  look: 7 frames, tags [4@0.31m]
+[137] sweep: Move(kind='spin', value=1.2555007883650202) end 10 (#54) | est (+2.864, +1.371, +18.1 deg) cov 47.9 % tags [4]
+  spin  ccw  71.935 deg cmd 0.35  T 0.52 s
+  look: 1 frames, tags [], rejected {6: 'only 1 frames'}
+[138] sweep: Move(kind='drive', value=0.19685875462788596) start 11 (#55) | est (+2.864, +1.371, +90.0 deg) cov 47.9 % tags []
+  drive fwd   0.182 m   cmd 0.30  T 0.52 s  !! T = 0.52 s outside calibrated 2-4 s
+  look: 6 frames, tags [6@1.62m]
+[139] sweep: Move(kind='spin', value=1.771415533708867) start 11 (#55) | est (+2.903, +1.575, +78.5 deg) cov 48.3 % tags [6]
+  spin  ccw 101.495 deg cmd 0.35  T 0.71 s
+  look: 25 frames, tags [7@2.17m, 8@2.96m, 10@3.10m, 11@3.27m]
+[140] sweep: Move(kind='spin', value=0.17252809918751533) start 11 (#55) | est (+2.908, +1.565, +170.1 deg) cov 48.3 % tags [7, 8, 10, 11]
+  spin  ccw   9.885 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 12 frames, tags [8@2.96m, 11@3.27m]
+[141] sweep: Move(kind='drive', value=0.7071494452134144) pass 11 (#56) | est (+2.909, +1.563, +177.8 deg) cov 48.3 % tags [8, 11]
+  drive fwd   0.655 m   cmd 0.30  T 1.72 s
+  look: 16 frames, tags [0@2.42m, 11@2.61m], rejected {10: 'only 2 frames'}
+[142] sweep: Move(kind='drive', value=0.7247838948380235) pass 11 (#57) | est (+2.226, +1.577, -176.0 deg) cov 49.0 % tags [0, 11]
+  drive fwd   0.671 m   cmd 0.30  T 1.76 s
+  look: 14 frames, tags [10@1.66m, 11@1.92m]
+[143] sweep: Move(kind='spin', value=-0.20755289717096304) pass 11 (#58) | est (+1.502, +1.516, -172.3 deg) cov 49.6 % tags [10, 11]
+  spin  cw   11.892 deg cmd 0.35  T 0.17 s  !! pulse T = 0.17 s outside fitted 0.222-0.579 s
+  look: 5 frames, tags [11@1.91m], rejected {10: 'only 2 frames'}
+[144] sweep: Move(kind='drive', value=0.6979435699101032) pass 11 (#58) | est (+1.495, +1.511, +173.0 deg) cov 49.6 % tags [11]
+  drive fwd   0.646 m   cmd 0.30  T 1.69 s
+  look: 5 frames, tags [10@0.95m]
+[145] fence: Move(kind='drive', value=0.615654970316698) sweep: drive 0.648 -> 0.616 | est (+0.799, +1.598, +177.1 deg) cov 50.8 % tags [10]
+  drive fwd   0.570 m   cmd 0.30  T 1.50 s  !! T = 1.50 s outside calibrated 2-4 s
+  look: 4 frames, tags [10@0.35m]
+[146] sweep: Move(kind='spin', value=0.6293395359013578) end 11 (#59) | est (+0.179, +1.630, -178.5 deg) cov 52.0 % tags [10]
+  spin  ccw  36.058 deg cmd 0.35  T 0.29 s
+  look: 6 frames, tags [10@0.36m]
+[147] sweep: Move(kind='drive', value=0.10399459370676216) end 11 (#59) | est (+0.181, +1.630, -152.0 deg) cov 52.0 % tags [10]
+  drive fwd   0.096 m   cmd 0.30  T 0.30 s  !! T = 0.30 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[148] sweep: Move(kind='spin', value=-2.0597778186374747) end 11 (#59) | est (+0.090, +1.582, -152.0 deg) cov 52.1 % tags []
+  spin  cw  118.017 deg cmd 0.35  T 0.76 s  !! pulse T = 0.76 s outside fitted 0.222-0.579 s
+  look: 1 frames, tags [], rejected {8: 'only 1 frames'}
+[149] localize: Move(kind='spin', value=-0.2559775059764786) search tag 8 | est (+0.090, +1.582, +90.0 deg) cov 52.1 % tags []
+  spin  cw   14.666 deg cmd 0.35  T 0.18 s
+  look: 6 frames, tags [], rejected {6: 'only 2 frames', 7: 'only 2 frames', 8: 'only 2 frames'}
+[150] localize: Move(kind='spin', value=-0.476439956804417) search tag 7 | est (+0.090, +1.582, +75.3 deg) cov 52.1 % tags []
+  spin  cw   27.298 deg cmd 0.35  T 0.25 s
+  look: 40 frames, tags [4@3.09m, 5@3.25m, 6@2.91m, 7@2.13m, 8@1.63m]
+[151] sweep: Move(kind='spin', value=0.8844477602221249) end 11 (#59) | est (+0.073, +1.572, +39.3 deg) cov 52.1 % tags [8, 7, 6, 4, 5]
+  spin  ccw  50.675 deg cmd 0.35  T 0.38 s
+  look: 1 frames, tags [], rejected {8: 'only 1 frames'}
+[152] sweep: Move(kind='drive', value=0.12981019101939184) start 12 (#60) | est (+0.073, +1.572, +90.0 deg) cov 52.1 % tags []
+  drive fwd   0.120 m   cmd 0.30  T 0.36 s  !! T = 0.36 s outside calibrated 2-4 s
+  look: 6 frames, tags [8@1.52m]
+[153] sweep: Move(kind='spin', value=-1.6042683296409628) start 12 (#60) | est (+0.069, +1.697, +91.9 deg) cov 52.3 % tags [8]
+  spin  cw   91.918 deg cmd 0.35  T 0.62 s
+  look: 12 frames, tags [3@3.35m, 4@3.08m, 5@3.17m, 6@2.81m]
+[154] sweep: Move(kind='drive', value=0.7296453139440171) pass 12 (#61) | est (+0.068, +1.698, +2.7 deg) cov 52.3 % tags [6, 4, 5, 3]
+  drive fwd   0.676 m   cmd 0.30  T 1.77 s
+  look: 12 frames, tags [3@2.65m, 4@2.32m, 5@2.41m, 6@2.14m]
+[155] sweep: Move(kind='spin', value=-0.17826729136427638) pass 12 (#62) | est (+0.835, +1.748, +6.3 deg) cov 53.3 % tags [6, 4, 5, 3]
+  spin  cw   10.214 deg cmd 0.35  T 0.16 s  !! pulse T = 0.16 s outside fitted 0.222-0.579 s
+  look: 12 frames, tags [3@2.65m, 4@2.32m, 5@2.41m]
+[156] sweep: Move(kind='spin', value=0.16504872147976135) pass 12 (#62) | est (+0.832, +1.749, -13.4 deg) cov 53.3 % tags [4, 5, 3]
+  spin  ccw   9.457 deg cmd 0.35  T 0.11 s  !! pulse T = 0.11 s outside fitted 0.241-0.74 s
+  look: 24 frames, tags [3@2.66m, 4@2.32m, 5@2.42m]
+[157] sweep: Move(kind='drive', value=0.6701162099883649) pass 12 (#62) | est (+0.831, +1.748, -5.1 deg) cov 53.3 % tags [4, 5, 3]
+  drive fwd   0.620 m   cmd 0.30  T 1.63 s
+  look: 18 frames, tags [3@2.05m, 4@1.64m, 5@1.80m]
+[158] sweep: Move(kind='drive', value=0.697407366554887) pass 12 (#63) | est (+1.504, +1.697, -1.9 deg) cov 54.5 % tags [4, 5, 3]
+  drive fwd   0.646 m   cmd 0.30  T 1.69 s
+  look: 18 frames, tags [4@0.89m, 5@1.16m]
+[159] fence: Move(kind='drive', value=0.5552596261104878) sweep: drive 0.578 -> 0.555 | est (+2.277, +1.684, +2.4 deg) cov 55.7 % tags [4, 5]
+  drive fwd   0.514 m   cmd 0.30  T 1.36 s  !! T = 1.36 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[160] localize: Move(kind='spin', value=-0.6192746809861995) search tag 4 | est (+2.831, +1.708, +2.4 deg) cov 56.5 % tags []
+  spin  cw   35.482 deg cmd 0.35  T 0.30 s
+  look: 6 frames, tags [4@0.36m]
+[161] sweep: Move(kind='spin', value=2.1807191738995026) end 12 (#64) | est (+2.845, +1.697, -34.9 deg) cov 56.5 % tags [4]
+  spin  ccw 124.946 deg cmd 0.35  T 0.87 s
+  look: 7 frames, tags [6@1.49m], rejected {5: 'out of range (d 0.83 m, oblique 69 deg)'}
+[162] sweep: Move(kind='spin', value=0.2215484090850408) end 12 (#64) | est (+2.847, +1.700, +77.3 deg) cov 56.5 % tags [6]
+  spin  ccw  12.694 deg cmd 0.35  T 0.14 s  !! pulse T = 0.14 s outside fitted 0.241-0.74 s
+  look: 14 frames, tags [6@1.49m], rejected {5: 'out of range (d 0.84 m, oblique 69 deg)'}
+[163] sweep: Move(kind='spin', value=-0.35466222056103947) start 13 (#65) | est (+2.848, +1.701, +88.2 deg) cov 56.5 % tags [6]
+  spin  cw   20.321 deg cmd 0.35  T 0.21 s
+  look: 2 frames, tags [], rejected {6: 'only 2 frames'}
+[164] sweep: Move(kind='drive', value=0.14668747255911155) start 13 (#65) | est (+2.848, +1.701, +67.8 deg) cov 56.5 % tags []
+  drive fwd   0.136 m   cmd 0.30  T 0.40 s  !! T = 0.40 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[165] localize: Move(kind='spin', value=0.6846225219825459) search tag 6 | est (+2.903, +1.837, +67.8 deg) cov 56.8 % tags []
+  spin  ccw  39.226 deg cmd 0.35  T 0.31 s
+  look: 21 frames, tags [6@1.37m, 7@1.95m], rejected {5: 'out of range (d 0.68 m, oblique 70 deg)'}
+[166] sweep: Move(kind='spin', value=1.3693296755009141) start 13 (#65) | est (+2.918, +1.838, +101.5 deg) cov 56.8 % tags [6, 7]
+  spin  ccw  78.457 deg cmd 0.35  T 0.56 s
+  look: 16 frames, tags [11@3.35m], rejected {8: 'out of range (d 2.81 m, oblique 62 deg)', 10: 'only 2 frames'}
+[167] sweep: Move(kind='spin', value=0.15235596392147244) start 13 (#65) | est (+2.918, +1.838, +171.3 deg) cov 56.8 % tags [11]
+  spin  ccw   8.729 deg cmd 0.35  T 0.11 s  !! pulse T = 0.11 s outside fitted 0.241-0.74 s
+  look: 13 frames, tags [7@1.97m, 11@3.36m], rejected {8: 'out of range (d 2.82 m, oblique 62 deg)', 10: 'only 1 frames'}
+[168] sweep: Move(kind='drive', value=0.7235922498082608) pass 13 (#66) | est (+2.927, +1.840, +176.2 deg) cov 56.8 % tags [7, 11]
+  drive fwd   0.670 m   cmd 0.30  T 1.75 s
+  look: 10 frames, tags [8@2.18m, 11@2.72m]
+[169] sweep: Move(kind='spin', value=0.5787505920759854) pass 13 (#66) | est (+2.252, +1.873, -177.8 deg) cov 58.0 % tags [8, 11]
+  spin  ccw  33.160 deg cmd 0.35  T 0.27 s
+  look: 0 frames, tags []
+[170] localize: Move(kind='spin', value=-0.4639185483234778) search tag 10 | est (+2.252, +1.873, -144.6 deg) cov 58.0 % tags []
+  spin  cw   26.581 deg cmd 0.35  T 0.25 s
+  look: 4 frames, tags [], rejected {0: 'only 2 frames', 11: 'only 2 frames'}
+[171] localize: Move(kind='spin', value=-0.40943708047467275) search tag 9 | est (+2.252, +1.873, -171.2 deg) cov 58.0 % tags []
+  spin  cw   23.459 deg cmd 0.35  T 0.23 s
+  look: 8 frames, tags [8@2.18m, 11@2.71m]
+[172] sweep: Move(kind='spin', value=0.7274656139150206) pass 13 (#66) | est (+2.253, +1.868, +169.2 deg) cov 58.0 % tags [8, 11]
+  spin  ccw  41.681 deg cmd 0.35  T 0.32 s
+  look: 21 frames, tags [0@2.66m, 10@2.43m, 11@2.74m]
+[173] sweep: Move(kind='spin', value=-0.3909789881612431) pass 13 (#67) | est (+2.249, +1.867, -155.3 deg) cov 58.0 % tags [10, 0, 11]
+  spin  cw   22.401 deg cmd 0.35  T 0.23 s
+  look: 14 frames, tags [8@2.18m, 11@2.74m]
+[174] sweep: Move(kind='drive', value=0.75) pass 13 (#67) | est (+2.254, +1.865, +179.5 deg) cov 58.0 % tags [8, 11]
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 8 frames, tags [10@1.68m, 11@2.10m]
+[175] sweep: Move(kind='drive', value=0.6824958599409678) pass 13 (#68) | est (+1.482, +1.863, -174.5 deg) cov 59.4 % tags [10, 11]
+  drive fwd   0.632 m   cmd 0.30  T 1.66 s
+  look: 6 frames, tags [10@0.98m]
+[176] sweep: Move(kind='spin', value=-0.251224468840169) end 13 (#69) | est (+0.786, +1.792, -169.3 deg) cov 60.1 % tags [10]
+  spin  cw   14.394 deg cmd 0.35  T 0.18 s
+  look: 4 frames, tags [10@0.98m]
+[177] fence: Move(kind='drive', value=0.6031800653878882) sweep: drive 0.637 -> 0.603 | est (+0.784, +1.800, +175.5 deg) cov 60.1 % tags [10]
+  drive fwd   0.559 m   cmd 0.30  T 1.47 s  !! T = 1.47 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[178] localize: Move(kind='spin', value=0.8847768186863298) search tag 10 | est (+0.182, +1.847, +175.5 deg) cov 60.8 % tags []
+  spin  ccw  50.694 deg cmd 0.35  T 0.38 s
+  look: 4 frames, tags [10@0.47m]
+[179] sweep: Move(kind='spin', value=-0.805034370160858) end 13 (#69) | est (+0.162, +1.846, -126.2 deg) cov 60.8 % tags [10]
+  spin  cw   46.125 deg cmd 0.35  T 0.36 s
+  look: 0 frames, tags []
+[180] sweep: Move(kind='drive', value=0.065371216943287) end 13 (#69) | est (+0.162, +1.846, -172.4 deg) cov 60.8 % tags []
+  drive fwd   0.061 m   cmd 0.30  T 0.21 s  !! T = 0.21 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[181] sweep: Move(kind='spin', value=-1.704237554291522) end 13 (#69) | est (+0.097, +1.837, -172.4 deg) cov 60.9 % tags []
+  spin  cw   97.646 deg cmd 0.35  T 0.65 s
+  look: 6 frames, tags [7@1.93m, 8@1.38m]
+[182] sweep: Move(kind='drive', value=0.13686445663527455) start 14 (#70) | est (+0.097, +1.835, +85.4 deg) cov 60.9 % tags [8, 7]
+  drive fwd   0.127 m   cmd 0.30  T 0.38 s  !! T = 0.38 s outside calibrated 2-4 s
+  look: 3 frames, tags [8@1.25m]
+[183] sweep: Move(kind='spin', value=-1.5017726661828097) start 14 (#70) | est (+0.108, +1.965, +86.0 deg) cov 61.2 % tags [8]
+  spin  cw   86.045 deg cmd 0.35  T 0.58 s
+  look: 25 frames, tags [3@3.42m, 4@3.10m, 5@3.09m, 7@1.81m], rejected {6: 'out of range (d 2.67 m, oblique 63 deg)'}
+[184] sweep: Move(kind='drive', value=0.6905915280238819) pass 14 (#71) | est (+0.104, +1.971, +5.9 deg) cov 61.2 % tags [7, 5, 4, 3]
+  drive fwd   0.639 m   cmd 0.30  T 1.68 s
+  look: 24 frames, tags [3@2.82m, 4@2.41m, 5@2.36m, 6@1.98m]
+[185] sweep: Move(kind='spin', value=-0.2894460091211709) pass 14 (#72) | est (+0.810, +2.058, +9.5 deg) cov 62.5 % tags [6, 5, 4, 3]
+  spin  cw   16.584 deg cmd 0.35  T 0.19 s
+  look: 21 frames, tags [3@2.85m, 4@2.40m, 5@2.37m]
+[186] sweep: Move(kind='drive', value=0.6977023227913847) pass 14 (#72) | est (+0.806, +2.059, -11.6 deg) cov 62.5 % tags [5, 4, 3]
+  drive fwd   0.646 m   cmd 0.30  T 1.69 s
+  look: 21 frames, tags [3@2.21m, 4@1.70m, 5@1.72m]
+[187] sweep: Move(kind='spin', value=0.1790004275015999) pass 14 (#73) | est (+1.494, +1.933, -7.1 deg) cov 63.5 % tags [4, 5, 3]
+  spin  ccw  10.256 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 4 frames, tags [], rejected {4: 'only 2 frames', 5: 'only 2 frames'}
+[188] sweep: Move(kind='drive', value=0.7081790543584954) pass 14 (#73) | est (+1.494, +1.933, +3.2 deg) cov 63.5 % tags []
+  drive fwd   0.656 m   cmd 0.30  T 1.72 s
+  look: 6 frames, tags [5@1.00m]
+[189] sweep: Move(kind='spin', value=-0.3928276810505296) end 14 (#74) | est (+2.246, +2.077, +13.4 deg) cov 64.8 % tags [5]
+  spin  cw   22.507 deg cmd 0.35  T 0.23 s
+  look: 4 frames, tags [], rejected {3: 'only 2 frames', 4: 'only 2 frames'}
+[190] localize: Move(kind='spin', value=-0.4093597305227652) search tag 4 | est (+2.246, +2.077, -9.1 deg) cov 64.8 % tags []
+  spin  cw   23.455 deg cmd 0.35  T 0.23 s
+  look: 10 frames, tags [3@1.83m, 4@1.06m]
+[191] sweep: Move(kind='spin', value=0.6298502345573906) end 14 (#74) | est (+2.248, +2.071, -44.7 deg) cov 64.8 % tags [4, 3]
+  spin  ccw  36.088 deg cmd 0.35  T 0.29 s
+  look: 4 frames, tags [], rejected {4: 'only 2 frames', 5: 'only 2 frames'}
+[192] fence: Move(kind='drive', value=0.5779492199485156) sweep: drive 0.612 -> 0.578 | est (+2.248, +2.071, -8.6 deg) cov 64.8 % tags []
+  drive fwd   0.535 m   cmd 0.30  T 1.41 s  !! T = 1.41 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[193] sweep: Move(kind='drive', value=0.0841788442796978) end 14 (#74) | est (+2.820, +1.985, -8.6 deg) cov 65.8 % tags []
+  drive fwd   0.078 m   cmd 0.30  T 0.26 s  !! T = 0.26 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[194] localize: Move(kind='spin', value=-1.6085211680362252) search tag 2 | est (+2.903, +1.972, -8.6 deg) cov 65.9 % tags []
+  spin  cw   92.161 deg cmd 0.35  T 0.62 s
+  look: 15 frames, tags [1@2.58m, 2@2.19m], rejected {4: 'out of range (d 0.49 m, oblique 60 deg)'}
+[195] localize: Move(kind='spin', value=-2.3262128393762977) search tag 7 | est (+2.924, +2.005, -85.5 deg) cov 65.9 % tags [2, 1]
+  spin  cw  133.282 deg cmd 0.35  T 0.85 s  !! pulse T = 0.85 s outside fitted 0.222-0.579 s
+  look: 10 frames, tags [], rejected {8: 'out of range (d 2.72 m, oblique 64 deg)', 10: 'unstable (std 0.052 m)'}
+[196] localize: Move(kind='spin', value=-0.538989470672611) search tag 6 | est (+2.924, +2.005, +141.2 deg) cov 65.9 % tags []
+  spin  cw   30.882 deg cmd 0.35  T 0.27 s
+  look: 10 frames, tags [6@1.25m], rejected {8: 'out of range (d 2.70 m, oblique 64 deg)'}
+[197] sweep: Move(kind='spin', value=-0.4391556375612913) end 14 (#74) | est (+2.946, +1.986, +115.2 deg) cov 65.9 % tags [6]
+  spin  cw   25.162 deg cmd 0.35  T 0.24 s
+  look: 10 frames, tags [6@1.25m], rejected {5: 'out of range (d 0.56 m, oblique 65 deg)'}
+[198] sweep: Move(kind='spin', value=0.4854010953341772) start 15 (#75) | est (+2.950, +1.985, +83.2 deg) cov 65.9 % tags [6]
+  spin  ccw  27.811 deg cmd 0.35  T 0.23 s
+  look: 7 frames, tags [6@1.25m], rejected {7: 'only 2 frames'}
+[199] sweep: Move(kind='drive', value=0.1318130678833861) start 15 (#75) | est (+2.949, +1.983, +107.5 deg) cov 65.9 % tags [6]
+  drive fwd   0.122 m   cmd 0.30  T 0.37 s  !! T = 0.37 s outside calibrated 2-4 s
+  look: 3 frames, tags [6@1.09m]
+[200] sweep: Move(kind='spin', value=1.2598380526941702) start 15 (#75) | est (+2.900, +2.130, +107.8 deg) cov 66.2 % tags [6]
+  spin  ccw  72.183 deg cmd 0.35  T 0.52 s
+  look: 30 frames, tags [10@3.10m, 11@3.40m], rejected {8: 'out of range (d 2.64 m, oblique 66 deg)'}
+[201] sweep: Move(kind='spin', value=0.18802825184022698) start 15 (#75) | est (+2.896, +2.129, +169.2 deg) cov 66.2 % tags [10, 11]
+  spin  ccw  10.773 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 10 frames, tags [11@3.43m], rejected {8: 'out of range (d 2.64 m, oblique 67 deg)'}
+[202] sweep: Move(kind='drive', value=0.6910294088581094) pass 15 (#76) | est (+2.895, +2.128, +176.8 deg) cov 66.2 % tags [11]
+  drive fwd   0.640 m   cmd 0.30  T 1.68 s
+  look: 6 frames, tags [8@1.98m, 11@2.82m]
+[203] sweep: Move(kind='drive', value=0.7022633734720267) pass 15 (#77) | est (+2.203, +2.156, +179.2 deg) cov 67.1 % tags [8, 11]
+  drive fwd   0.650 m   cmd 0.30  T 1.70 s
+  look: 2 frames, tags [], rejected {10: 'only 1 frames', 11: 'only 1 frames'}
+[204] localize: Move(kind='spin', value=-0.1850888705601319) search tag 9 | est (+1.501, +2.166, +179.2 deg) cov 68.3 % tags []
+  spin  cw   10.605 deg cmd 0.35  T 0.16 s  !! pulse T = 0.16 s outside fitted 0.222-0.579 s
+  look: 8 frames, tags [8@1.42m, 10@1.73m]
+[205] sweep: Move(kind='spin', value=0.27556264105129813) pass 15 (#78) | est (+1.492, +2.148, +167.6 deg) cov 68.3 % tags [8, 10]
+  spin  ccw  15.789 deg cmd 0.35  T 0.16 s  !! pulse T = 0.16 s outside fitted 0.241-0.74 s
+  look: 2 frames, tags [], rejected {10: 'only 2 frames'}
+[206] sweep: Move(kind='drive', value=0.6950413775380783) pass 15 (#78) | est (+1.492, +2.148, -176.6 deg) cov 68.3 % tags []
+  drive fwd   0.644 m   cmd 0.30  T 1.69 s
+  look: 6 frames, tags [10@1.06m]
+[207] sweep: Move(kind='spin', value=-0.1696696966141218) end 15 (#79) | est (+0.746, +2.075, -173.1 deg) cov 69.0 % tags [10]
+  spin  cw    9.721 deg cmd 0.35  T 0.15 s  !! pulse T = 0.15 s outside fitted 0.222-0.579 s
+  look: 0 frames, tags []
+[208] fence: Move(kind='drive', value=0.573801750412727) sweep: drive 0.601 -> 0.574 | est (+0.746, +2.075, +177.2 deg) cov 69.0 % tags []
+  drive fwd   0.531 m   cmd 0.30  T 1.40 s  !! T = 1.40 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[209] localize: Move(kind='spin', value=-0.838165902527285) search tag 9 | est (+0.173, +2.103, +177.2 deg) cov 69.6 % tags []
+  spin  cw   48.023 deg cmd 0.35  T 0.37 s
+  look: 0 frames, tags []
+[210] localize: Move(kind='spin', value=-0.9860451874041385) search tag 8 | est (+0.173, +2.103, +129.2 deg) cov 69.6 % tags []
+  spin  cw   56.496 deg cmd 0.35  T 0.42 s
+  look: 29 frames, tags [7@1.69m, 8@1.03m], rejected {6: 'out of range (d 2.58 m, oblique 67 deg)'}
+[211] sweep: Move(kind='spin', value=0.48019999106380595) end 15 (#79) | est (+0.143, +2.171, +62.5 deg) cov 69.6 % tags [8, 7]
+  spin  ccw  27.513 deg cmd 0.35  T 0.23 s
+  look: 10 frames, tags [8@1.04m]
+[212] sweep: Move(kind='spin', value=0.5792479632462799) start 16 (#80) | est (+0.147, +2.169, +91.1 deg) cov 69.6 % tags [8]
+  spin  ccw  33.188 deg cmd 0.35  T 0.27 s
+  look: 0 frames, tags []
+[213] sweep: Move(kind='drive', value=0.08818569118255427) start 16 (#80) | est (+0.147, +2.169, +124.3 deg) cov 69.6 % tags []
+  drive fwd   0.082 m   cmd 0.30  T 0.27 s  !! T = 0.27 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[214] sweep: Move(kind='spin', value=-2.169287028721548) start 16 (#80) | est (+0.097, +2.242, +124.3 deg) cov 69.9 % tags []
+  spin  cw  124.291 deg cmd 0.35  T 0.80 s  !! pulse T = 0.80 s outside fitted 0.222-0.579 s
+  look: 40 frames, tags [4@3.16m, 5@3.06m, 7@1.65m], rejected {3: 'out of range (d 3.55 m, oblique 27 deg)', 6: 'out of range (d 2.56 m, oblique 68 deg)'}
+[215] sweep: Move(kind='drive', value=0.6977638459424346) pass 16 (#81) | est (+0.098, +2.247, +4.3 deg) cov 69.9 % tags [7, 5, 4]
+  drive fwd   0.646 m   cmd 0.30  T 1.69 s
+  look: 30 frames, tags [4@2.49m, 5@2.35m], rejected {6: 'out of range (d 1.87 m, oblique 63 deg)'}
+[216] sweep: Move(kind='spin', value=-0.20798297670360288) pass 16 (#82) | est (+0.796, +2.304, +6.9 deg) cov 71.2 % tags [5, 4]
+  spin  cw   11.917 deg cmd 0.35  T 0.17 s  !! pulse T = 0.17 s outside fitted 0.222-0.579 s
+  look: 36 frames, tags [3@3.01m, 4@2.48m, 5@2.36m], rejected {6: 'out of range (d 1.85 m, oblique 62 deg)'}
+[217] sweep: Move(kind='drive', value=0.7082461852528359) pass 16 (#82) | est (+0.790, +2.305, -11.9 deg) cov 71.2 % tags [5, 4, 3]
+  drive fwd   0.656 m   cmd 0.30  T 1.72 s
+  look: 27 frames, tags [3@2.34m, 4@1.74m, 5@1.63m]
+[218] sweep: Move(kind='spin', value=0.27489269256864957) pass 16 (#83) | est (+1.531, +2.164, -9.1 deg) cov 72.0 % tags [5, 4, 3]
+  spin  ccw  15.750 deg cmd 0.35  T 0.16 s  !! pulse T = 0.16 s outside fitted 0.241-0.74 s
+  look: 18 frames, tags [4@1.74m, 5@1.63m]
+[219] sweep: Move(kind='drive', value=0.6705555391626412) pass 16 (#83) | est (+1.535, +2.166, +5.1 deg) cov 72.0 % tags [5, 4]
+  drive fwd   0.621 m   cmd 0.30  T 1.63 s
+  look: 10 frames, tags [5@0.92m]
+[220] sweep: Move(kind='spin', value=-0.16866111881203957) end 16 (#84) | est (+2.264, +2.244, +9.5 deg) cov 72.5 % tags [5]
+  spin  cw    9.664 deg cmd 0.35  T 0.15 s  !! pulse T = 0.15 s outside fitted 0.222-0.579 s
+  look: 20 frames, tags [4@1.16m, 5@0.92m]
+[221] sweep: Move(kind='spin', value=0.14564920343703228) end 16 (#84) | est (+2.252, +2.255, -9.5 deg) cov 72.5 % tags [5, 4]
+  spin  ccw   8.345 deg cmd 0.35  T 0.11 s  !! pulse T = 0.11 s outside fitted 0.241-0.74 s
+  look: 20 frames, tags [4@1.16m, 5@0.92m]
+[222] fence: Move(kind='drive', value=0.575359233077873) sweep: drive 0.603 -> 0.575 | est (+2.251, +2.256, -0.9 deg) cov 72.5 % tags [5, 4]
+  drive fwd   0.533 m   cmd 0.30  T 1.41 s  !! T = 1.41 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[223] localize: Move(kind='spin', value=0.6796089856686056) search tag 5 | est (+2.826, +2.247, -0.9 deg) cov 73.2 % tags []
+  spin  ccw  38.939 deg cmd 0.35  T 0.31 s
+  look: 9 frames, tags [5@0.37m]
+[224] sweep: Move(kind='spin', value=0.7962963460356585) end 16 (#84) | est (+2.864, +2.262, +44.4 deg) cov 73.2 % tags [5]
+  spin  ccw  45.624 deg cmd 0.35  T 0.35 s
+  look: 10 frames, tags [6@0.96m]
+[225] sweep: Move(kind='drive', value=0.11873614242802315) start 17 (#85) | est (+2.865, +2.262, +82.3 deg) cov 73.2 % tags [6]
+  drive fwd   0.110 m   cmd 0.30  T 0.34 s  !! T = 0.34 s outside calibrated 2-4 s
+  look: 10 frames, tags [6@0.86m]
+[226] sweep: Move(kind='spin', value=1.6994057462606917) start 17 (#85) | est (+2.880, +2.375, +82.6 deg) cov 73.5 % tags [6]
+  spin  ccw  97.369 deg cmd 0.35  T 0.69 s
+  look: 0 frames, tags []
+[227] sweep: Move(kind='drive', value=0.6782735328925042) pass 17 (#86) | est (+2.880, +2.375, +180.0 deg) cov 73.5 % tags []
+  drive fwd   0.628 m   cmd 0.30  T 1.65 s
+  look: 25 frames, tags [7@0.95m, 10@2.58m], rejected {8: 'out of range (d 1.84 m, oblique 71 deg)'}
+[228] sweep: Move(kind='spin', value=0.42861590404642236) pass 17 (#87) | est (+2.230, +2.540, +168.0 deg) cov 74.8 % tags [7, 10]
+  spin  ccw  24.558 deg cmd 0.35  T 0.21 s
+  look: 18 frames, tags [11@3.12m], rejected {8: 'out of range (d 1.85 m, oblique 71 deg)'}
+[229] sweep: Move(kind='drive', value=0.7467888003862211) pass 17 (#87) | est (+2.229, +2.539, -168.5 deg) cov 74.8 % tags [11]
+  drive fwd   0.691 m   cmd 0.30  T 1.81 s
+  look: 20 frames, tags [10@1.84m, 11@2.46m]
+[230] sweep: Move(kind='spin', value=-0.28672770526479674) pass 17 (#88) | est (+1.467, +2.369, -164.2 deg) cov 76.3 % tags [10, 11]
+  spin  cw   16.428 deg cmd 0.35  T 0.19 s
+  look: 10 frames, tags [8@1.25m]
+[231] sweep: Move(kind='spin', value=0.17063091835893607) pass 17 (#88) | est (+1.476, +2.369, +169.6 deg) cov 76.3 % tags [8]
+  spin  ccw   9.776 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 9 frames, tags [8@1.25m]
+[232] sweep: Move(kind='drive', value=0.6757661578405718) pass 17 (#88) | est (+1.474, +2.369, +179.0 deg) cov 76.3 % tags [8]
+  drive fwd   0.626 m   cmd 0.30  T 1.64 s
+  look: 12 frames, tags [9@0.91m, 10@1.22m]
+[233] fence: Move(kind='drive', value=0.5758346515737559) sweep: drive 0.600 -> 0.576 | est (+0.750, +2.356, -175.6 deg) cov 77.1 % tags [9, 10]
+  drive fwd   0.533 m   cmd 0.30  T 1.41 s  !! T = 1.41 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[234] localize: Move(kind='spin', value=-0.6010857756894827) search tag 9 | est (+0.175, +2.312, -175.6 deg) cov 77.4 % tags []
+  spin  cw   34.440 deg cmd 0.35  T 0.29 s
+  look: 0 frames, tags []
+[235] localize: Move(kind='spin', value=-1.4158275159137141) search tag 8 | est (+0.175, +2.312, +150.0 deg) cov 77.4 % tags []
+  spin  cw   81.121 deg cmd 0.35  T 0.56 s
+  look: 18 frames, tags [7@1.61m, 8@0.92m]
+[236] sweep: Move(kind='spin', value=0.39462286127633583) end 17 (#89) | est (+0.147, +2.303, +67.4 deg) cov 77.4 % tags [8, 7]
+  spin  ccw  22.610 deg cmd 0.35  T 0.20 s
+  look: 10 frames, tags [8@0.93m]
+[237] sweep: Move(kind='spin', value=0.626351488616836) end 17 (#89) | est (+0.151, +2.298, +88.4 deg) cov 77.4 % tags [8]
+  spin  ccw  35.887 deg cmd 0.35  T 0.29 s
+  look: 0 frames, tags []
+[238] sweep: Move(kind='drive', value=0.09562288732173516) end 17 (#89) | est (+0.151, +2.298, +124.2 deg) cov 77.4 % tags []
+  drive fwd   0.089 m   cmd 0.30  T 0.28 s  !! T = 0.28 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[239] sweep: Move(kind='spin', value=-0.5976126236998875) end 17 (#89) | est (+0.097, +2.377, +124.2 deg) cov 77.6 % tags []
+  spin  cw   34.241 deg cmd 0.35  T 0.29 s
+  look: 9 frames, tags [8@0.85m]
+[240] sweep: Move(kind='drive', value=0.12287204326057127) start 18 (#90) | est (+0.111, +2.386, +82.3 deg) cov 77.6 % tags [8]
+  drive fwd   0.114 m   cmd 0.30  T 0.35 s  !! T = 0.35 s outside calibrated 2-4 s
+  look: 8 frames, tags [8@0.73m]
+[241] sweep: Move(kind='spin', value=-1.4517276058655875) start 18 (#90) | est (+0.132, +2.518, +83.2 deg) cov 77.9 % tags [8]
+  spin  cw   83.178 deg cmd 0.35  T 0.57 s
+  look: 32 frames, tags [4@3.24m, 5@3.04m], rejected {3: 'out of range (d 3.67 m, oblique 31 deg)', 7: 'out of range (d 1.51 m, oblique 63 deg)'}
+[242] sweep: Move(kind='spin', value=-0.15652906439845976) start 18 (#90) | est (+0.131, +2.519, +9.0 deg) cov 77.9 % tags [5, 4]
+  spin  cw    8.968 deg cmd 0.35  T 0.15 s  !! pulse T = 0.15 s outside fitted 0.222-0.579 s
+  look: 32 frames, tags [4@3.22m, 5@3.03m], rejected {3: 'out of range (d 3.69 m, oblique 32 deg)', 7: 'out of range (d 1.51 m, oblique 62 deg)'}
+[243] sweep: Move(kind='drive', value=0.6655216377414527) pass 18 (#91) | est (+0.130, +2.519, -6.5 deg) cov 77.9 % tags [5, 4]
+  drive fwd   0.616 m   cmd 0.30  T 1.62 s
+  look: 36 frames, tags [3@3.08m, 4@2.54m, 5@2.34m], rejected {6: 'out of range (d 1.82 m, oblique 66 deg)'}
+[244] sweep: Move(kind='spin', value=0.1672099884201565) pass 18 (#92) | est (+0.789, +2.450, -4.6 deg) cov 78.9 % tags [5, 4, 3]
+  spin  ccw   9.580 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 30 frames, tags [4@2.54m, 5@2.34m], rejected {6: 'out of range (d 1.82 m, oblique 67 deg)'}
+[245] sweep: Move(kind='drive', value=0.7118730296110715) pass 18 (#92) | est (+0.791, +2.450, +5.0 deg) cov 78.9 % tags [5, 4]
+  drive fwd   0.659 m   cmd 0.30  T 1.73 s
+  look: 24 frames, tags [4@1.93m, 5@1.63m, 6@1.13m]
+[246] sweep: Move(kind='spin', value=-0.2168183369279886) pass 18 (#93) | est (+1.526, +2.552, +9.0 deg) cov 80.1 % tags [6, 5, 4]
+  spin  cw   12.423 deg cmd 0.35  T 0.17 s  !! pulse T = 0.17 s outside fitted 0.222-0.579 s
+  look: 27 frames, tags [4@1.93m, 5@1.62m, 6@1.12m]
+[247] sweep: Move(kind='drive', value=0.6749521060241076) pass 18 (#93) | est (+1.528, +2.563, -6.5 deg) cov 80.1 % tags [6, 5, 4]
+  drive fwd   0.625 m   cmd 0.30  T 1.64 s
+  look: 10 frames, tags [5@0.93m]
+[248] fence: Move(kind='drive', value=0.5984328039569848) sweep: drive 0.629 -> 0.598 | est (+2.223, +2.491, -2.2 deg) cov 80.6 % tags [5]
+  drive fwd   0.554 m   cmd 0.30  T 1.46 s  !! T = 1.46 s outside calibrated 2-4 s
+  look: 9 frames, tags [5@0.32m]
+[249] sweep: Move(kind='spin', value=0.48066398219571654) end 18 (#94) | est (+2.828, +2.472, +0.1 deg) cov 80.9 % tags [5]
+  spin  ccw  27.540 deg cmd 0.35  T 0.23 s
+  look: 0 frames, tags []
+[250] localize: Move(kind='spin', value=-0.39574901723702915) search tag 5 | est (+2.828, +2.472, +27.6 deg) cov 80.9 % tags []
+  spin  cw   22.675 deg cmd 0.35  T 0.23 s
+  look: 10 frames, tags [5@0.32m]
+[251] sweep: Move(kind='spin', value=0.6232503388971141) end 18 (#94) | est (+2.829, +2.468, -5.2 deg) cov 80.9 % tags [5]
+  spin  ccw  35.710 deg cmd 0.35  T 0.29 s
+  look: 0 frames, tags []
+[252] sweep: Move(kind='drive', value=0.08609768859385637) end 18 (#94) | est (+2.829, +2.468, +30.5 deg) cov 80.9 % tags []
+  drive fwd   0.080 m   cmd 0.30  T 0.26 s  !! T = 0.26 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[253] sweep: Move(kind='spin', value=1.037925520933344) end 18 (#94) | est (+2.903, +2.511, +30.5 deg) cov 81.0 % tags []
+  spin  ccw  59.469 deg cmd 0.35  T 0.44 s
+  look: 10 frames, tags [6@0.77m]
+[254] sweep: Move(kind='drive', value=0.14367250224098915) start 19 (#95) | est (+2.909, +2.502, +86.6 deg) cov 81.0 % tags [6]
+  drive fwd   0.133 m   cmd 0.30  T 0.40 s  !! T = 0.40 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[255] sweep: Move(kind='spin', value=1.6307326198590635) start 19 (#95) | est (+2.918, +2.645, +86.6 deg) cov 81.3 % tags []
+  spin  ccw  93.434 deg cmd 0.35  T 0.66 s
+  look: 0 frames, tags []
+[256] localize: Move(kind='spin', value=-0.8788894993330731) search tag 6 | est (+2.918, +2.645, +180.0 deg) cov 81.3 % tags []
+  spin  cw   50.357 deg cmd 0.35  T 0.38 s
+  look: 10 frames, tags [6@0.66m]
+[257] sweep: Move(kind='spin', value=1.2057896784193902) start 19 (#95) | est (+2.922, +2.639, +110.9 deg) cov 81.3 % tags [6]
+  spin  ccw  69.087 deg cmd 0.35  T 0.50 s
+  look: 10 frames, tags [], rejected {11: 'out of range (d 3.73 m, oblique 34 deg)'}
+[258] sweep: Move(kind='drive', value=0.7208528129419038) pass 19 (#96) | est (+2.922, +2.639, +180.0 deg) cov 81.3 % tags []
+  drive fwd   0.667 m   cmd 0.30  T 1.75 s
+  look: 20 frames, tags [11@3.14m], rejected {8: 'out of range (d 1.82 m, oblique 73 deg)', 10: 'only 2 frames'}
+[259] sweep: Move(kind='drive', value=0.6950277971185959) pass 19 (#97) | est (+2.200, +2.594, -176.3 deg) cov 82.2 % tags [11]
+  drive fwd   0.644 m   cmd 0.30  T 1.69 s
+  look: 27 frames, tags [8@1.17m, 9@1.66m, 10@1.96m]
+[260] sweep: Move(kind='spin', value=-0.2575966347874097) pass 19 (#98) | est (+1.515, +2.560, -172.1 deg) cov 82.5 % tags [8, 9, 10]
+  spin  cw   14.759 deg cmd 0.35  T 0.18 s
+  look: 24 frames, tags [8@1.17m, 9@1.66m, 10@1.95m]
+[261] sweep: Move(kind='drive', value=0.7212892203069783) pass 19 (#98) | est (+1.515, +2.565, +174.0 deg) cov 82.5 % tags [8, 9, 10]
+  drive fwd   0.668 m   cmd 0.30  T 1.75 s
+  look: 10 frames, tags [9@0.93m]
+[262] fence: Move(kind='drive', value=0.5957086686652485) sweep: drive 0.627 -> 0.596 | est (+0.775, +2.635, +179.6 deg) cov 83.4 % tags [9]
+  drive fwd   0.552 m   cmd 0.30  T 1.45 s  !! T = 1.45 s outside calibrated 2-4 s
+  look: 8 frames, tags [9@0.34m]
+[263] sweep: Move(kind='drive', value=0.06228658500272686) end 19 (#99) | est (+0.160, +2.631, -178.6 deg) cov 84.4 % tags [9]
+  drive fwd   0.058 m   cmd 0.30  T 0.21 s  !! T = 0.21 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[264] sweep: Move(kind='spin', value=-1.595529468429799) end 19 (#99) | est (+0.097, +2.630, -178.6 deg) cov 84.5 % tags []
+  spin  cw   91.417 deg cmd 0.35  T 0.61 s
+  look: 0 frames, tags []
+[265] localize: Move(kind='spin', value=-0.6586845334059995) search tag 8 | est (+0.097, +2.630, +90.0 deg) cov 84.5 % tags []
+  spin  cw   37.740 deg cmd 0.35  T 0.31 s
+  look: 10 frames, tags [8@0.65m]
+[266] sweep: Move(kind='spin', value=0.6639841062510257) end 19 (#99) | est (+0.105, +2.630, +52.0 deg) cov 84.5 % tags [8]
+  spin  ccw  38.043 deg cmd 0.35  T 0.30 s
+  look: 10 frames, tags [8@0.66m]
+[267] sweep: Move(kind='drive', value=0.1514754006720028) start 20 (#100) | est (+0.103, +2.629, +86.7 deg) cov 84.5 % tags [8]
+  drive fwd   0.140 m   cmd 0.30  T 0.42 s  !! T = 0.42 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[268] sweep: Move(kind='spin', value=-1.5133786965157625) start 20 (#100) | est (+0.112, +2.780, +86.7 deg) cov 84.8 % tags []
+  spin  cw   86.710 deg cmd 0.35  T 0.59 s
+  look: 30 frames, tags [4@3.35m, 5@3.08m], rejected {3: 'out of range (d 3.82 m, oblique 36 deg)'}
+[269] fence: Move(kind='drive', value=0.6315489307682082) sweep: drive 0.681 -> 0.632 | est (+0.111, +2.783, +7.7 deg) cov 84.8 % tags [5, 4]
+  drive fwd   0.585 m   cmd 0.30  T 1.54 s  !! T = 1.54 s outside calibrated 2-4 s
+  look: 27 frames, tags [4@2.80m, 5@2.47m], rejected {7: 'out of range (d 0.80 m, oblique 67 deg)'}
+[270] sweep: Move(kind='spin', value=-0.9569840833567633) pass 20 (#101) | est (+0.709, +2.871, +9.8 deg) cov 86.0 % tags [5, 4]
+  spin  cw   54.831 deg cmd 0.35  T 0.41 s
+  look: 36 frames, tags [1@3.20m, 3@3.44m, 4@2.80m, 5@2.45m]
+[271] sweep: Move(kind='drive', value=0.13833040205364938) pass 20 (#101) | est (+0.706, +2.884, -44.4 deg) cov 86.0 % tags [5, 4, 1, 3]
+  drive fwd   0.128 m   cmd 0.30  T 0.38 s  !! T = 0.38 s outside calibrated 2-4 s
+  look: 36 frames, tags [1@3.06m, 3@3.29m, 4@2.65m, 5@2.31m]
+[272] sweep: Move(kind='spin', value=0.7410348069306734) pass 20 (#102) | est (+0.816, +2.800, -44.0 deg) cov 86.2 % tags [5, 4, 1, 3]
+  spin  ccw  42.458 deg cmd 0.35  T 0.33 s
+  look: 30 frames, tags [4@2.65m, 5@2.34m, 7@0.75m]
+[273] sweep: Move(kind='drive', value=0.654349272292905) pass 20 (#102) | est (+0.844, +2.777, +4.7 deg) cov 86.2 % tags [7, 5, 4]
+  drive fwd   0.606 m   cmd 0.30  T 1.59 s  !! T = 1.59 s outside calibrated 2-4 s
+  look: 20 frames, tags [5@1.71m], rejected {6: 'out of range (d 1.03 m, oblique 73 deg)'}
+[274] sweep: Move(kind='spin', value=-0.24714997700236296) pass 20 (#103) | est (+1.479, +2.835, +9.9 deg) cov 87.5 % tags [5]
+  spin  cw   14.161 deg cmd 0.35  T 0.18 s
+  look: 30 frames, tags [4@2.14m, 5@1.70m], rejected {6: 'out of range (d 1.03 m, oblique 72 deg)'}
+[275] sweep: Move(kind='drive', value=0.7272948142915969) pass 20 (#103) | est (+1.476, +2.838, -4.5 deg) cov 87.5 % tags [5, 4]
+  drive fwd   0.673 m   cmd 0.30  T 1.76 s
+  look: 10 frames, tags [5@0.97m]
+[276] fence: Move(kind='drive', value=0.5970516861572291) sweep: drive 0.629 -> 0.597 | est (+2.224, +2.794, -1.0 deg) cov 88.9 % tags [5]
+  drive fwd   0.553 m   cmd 0.30  T 1.46 s  !! T = 1.46 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[277] localize: Move(kind='spin', value=-0.6930485069541993) search tag 5 | est (+2.821, +2.784, -1.0 deg) cov 90.0 % tags []
+  spin  cw   39.709 deg cmd 0.35  T 0.32 s
+  look: 9 frames, tags [5@0.43m]
+[278] sweep: Move(kind='spin', value=0.4716270652994326) end 20 (#104) | est (+2.838, +2.792, -36.2 deg) cov 90.0 % tags [5]
+  spin  ccw  27.022 deg cmd 0.35  T 0.23 s
+  look: 9 frames, tags [5@0.43m]
+[279] sweep: Move(kind='drive', value=0.06555757601585276) end 20 (#104) | est (+2.839, +2.795, -14.8 deg) cov 90.0 % tags [5]
+  drive fwd   0.061 m   cmd 0.30  T 0.21 s  !! T = 0.21 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[280] sweep: Move(kind='spin', value=1.8290890561895319) end 20 (#104) | est (+2.902, +2.778, -14.8 deg) cov 90.1 % tags []
+  spin  ccw 104.799 deg cmd 0.35  T 0.73 s
+  look: 0 frames, tags []
+[281] sweep: Move(kind='drive', value=0.13812169362319393) start 21 (#105) | est (+2.902, +2.778, +90.0 deg) cov 90.1 % tags []
+  drive fwd   0.128 m   cmd 0.30  T 0.38 s  !! T = 0.38 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[282] localize: Move(kind='spin', value=1.0437990820409562) search tag 6 | est (+2.902, +2.916, +90.0 deg) cov 90.4 % tags []
+  spin  ccw  59.805 deg cmd 0.35  T 0.44 s
+  look: 11 frames, tags [6@0.50m]
+[283] sweep: Move(kind='spin', value=0.8732578321903337) start 21 (#105) | est (+2.940, +2.904, +130.0 deg) cov 90.4 % tags [6]
+  spin  ccw  50.034 deg cmd 0.35  T 0.38 s
+  look: 9 frames, tags [6@0.50m]
+[284] fence: Move(kind='drive', value=0.2524573726620512) sweep: drive 0.731 -> 0.252 | est (+2.936, +2.897, +172.6 deg) cov 90.4 % tags [6]
+  drive fwd   0.234 m   cmd 0.30  T 0.65 s  !! T = 0.65 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[285] sweep: Move(kind='spin', value=0.15644104711246598) pass 21 (#106) | est (+2.685, +2.929, +172.6 deg) cov 90.7 % tags []
+  spin  ccw   8.963 deg cmd 0.35  T 0.11 s  !! pulse T = 0.11 s outside fitted 0.241-0.74 s
+  look: 10 frames, tags [], rejected {11: 'out of range (d 3.70 m, oblique 39 deg)'}
+[286] fence: Move(kind='drive', value=0.42203283025851757) sweep: drive 0.484 -> 0.422 | est (+2.685, +2.929, -178.4 deg) cov 90.7 % tags []
+  drive fwd   0.391 m   cmd 0.30  T 1.05 s  !! T = 1.05 s outside calibrated 2-4 s
+  look: 10 frames, tags [11@3.36m]
+[287] localize: Move(kind='spin', value=2.0365099961609827) search tag 4 | est (+2.257, +2.888, -173.9 deg) cov 91.2 % tags [11]
+  spin  ccw 116.683 deg cmd 0.35  T 0.81 s
+  look: 16 frames, tags [1@3.16m, 4@1.64m]
+[288] sweep: Move(kind='spin', value=-2.409880781318522) pass 21 (#106) | est (+2.268, +2.890, -63.4 deg) cov 91.2 % tags [4, 1]
+  spin  cw  138.076 deg cmd 0.35  T 0.88 s  !! pulse T = 0.88 s outside fitted 0.222-0.579 s
+  look: 0 frames, tags []
+[289] sweep: Move(kind='drive', value=0.07178174860426864) pass 21 (#106) | est (+2.268, +2.890, +158.5 deg) cov 91.2 % tags []
+  drive fwd   0.066 m   cmd 0.30  T 0.23 s  !! T = 0.23 s outside calibrated 2-4 s
+  look: 5 frames, tags [10@2.69m], rejected {7: 'out of range (d 0.72 m, oblique 69 deg)'}
+[290] fence: Move(kind='drive', value=0.5422831334858271) sweep: drive 0.682 -> 0.542 | est (+2.181, +2.890, +179.2 deg) cov 91.3 % tags [10]
+  drive fwd   0.502 m   cmd 0.30  T 1.33 s  !! T = 1.33 s outside calibrated 2-4 s
+  look: 18 frames, tags [9@1.83m, 10@2.25m]
+[291] sweep: Move(kind='drive', value=0.133845969332183) pass 21 (#107) | est (+1.634, +2.898, +179.6 deg) cov 91.8 % tags [9, 10]
+  drive fwd   0.124 m   cmd 0.30  T 0.37 s  !! T = 0.37 s outside calibrated 2-4 s
+  look: 27 frames, tags [9@1.68m, 10@2.13m], rejected {8: 'out of range (d 1.01 m, oblique 76 deg)'}
+[292] fence: Move(kind='drive', value=0.5610083013857851) sweep: drive 0.684 -> 0.561 | est (+1.483, +2.899, -179.8 deg) cov 91.9 % tags [9, 10]
+  drive fwd   0.519 m   cmd 0.30  T 1.37 s  !! T = 1.37 s outside calibrated 2-4 s
+  look: 10 frames, tags [9@1.13m]
+[293] sweep: Move(kind='drive', value=0.10491498214606898) pass 21 (#108) | est (+0.905, +2.897, -176.8 deg) cov 92.5 % tags [9]
+  drive fwd   0.097 m   cmd 0.30  T 0.31 s  !! T = 0.31 s outside calibrated 2-4 s
+  look: 10 frames, tags [9@1.03m]
+[294] fence: Move(kind='drive', value=0.6193229740062937) sweep: drive 0.653 -> 0.619 | est (+0.804, +2.894, -176.3 deg) cov 92.5 % tags [9]
+  drive fwd   0.573 m   cmd 0.30  T 1.51 s  !! T = 1.51 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[295] localize: Move(kind='spin', value=0.7497318851155237) search tag 9 | est (+0.185, +2.855, -176.3 deg) cov 92.8 % tags []
+  spin  ccw  42.956 deg cmd 0.35  T 0.33 s
+  look: 0 frames, tags []
+[296] localize: Move(kind='spin', value=3.0816245231612567) search tag 8 | est (+0.185, +2.855, -133.4 deg) cov 92.8 % tags []
+  spin  ccw 176.564 deg cmd 0.35  T 1.20 s  !! pulse T = 1.20 s outside fitted 0.241-0.74 s
+  look: 10 frames, tags [8@0.46m]
+[297] sweep: Move(kind='spin', value=1.5569647221051914) end 21 (#109) | est (+0.157, +2.849, +42.6 deg) cov 92.8 % tags [8]
+  spin  ccw  89.208 deg cmd 0.35  T 0.63 s
+  look: 0 frames, tags []
+[298] sweep: Move(kind='drive', value=0.08977603937724211) end 21 (#109) | est (+0.157, +2.849, +131.8 deg) cov 92.8 % tags []
+  drive fwd   0.083 m   cmd 0.30  T 0.27 s  !! T = 0.27 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[299] sweep: Move(kind='spin', value=0.8415486113289825) end 21 (#109) | est (+0.097, +2.916, +131.8 deg) cov 92.9 % tags []
+  spin  ccw  48.217 deg cmd 0.35  T 0.37 s
+  look: 0 frames, tags []
+[300] localize: Move(kind='spin', value=1.034985088834433) search tag 9 | est (+0.097, +2.916, +180.0 deg) cov 92.9 % tags []
+  spin  ccw  59.300 deg cmd 0.35  T 0.44 s
+  look: 10 frames, tags [0@3.09m]
+[301] sweep: Move(kind='spin', value=-1.038889054985236) end 21 (#109) | est (+0.100, +2.915, -120.5 deg) cov 92.9 % tags [0]
+  spin  cw   59.524 deg cmd 0.35  T 0.43 s
+  look: 0 frames, tags []
+[302] patch: Move(kind='spin', value=3.141592653589793) start 0 (#0) | est (+0.100, +2.915, +180.0 deg) cov 92.9 % tags []
+  spin  ccw 180.000 deg cmd 0.35  T 1.22 s  !! pulse T = 1.22 s outside fitted 0.241-0.74 s
+  look: 27 frames, tags [4@3.44m, 5@3.14m], rejected {3: 'out of range (d 3.99 m, oblique 36 deg)'}
+[303] patch: Move(kind='spin', value=0.20182115175157817) end 0 (#1) | est (+0.091, +2.920, -12.0 deg) cov 92.9 % tags [5, 4]
+  spin  ccw  11.564 deg cmd 0.35  T 0.13 s  !! pulse T = 0.13 s outside fitted 0.241-0.74 s
+  look: 35 frames, tags [4@3.45m, 5@3.15m, 8@0.46m], rejected {3: 'out of range (d 3.97 m, oblique 36 deg)'}
+[304] fence: Move(kind='drive', value=0.22032132853840586) patch: drive 0.565 -> 0.220 | est (+0.093, +2.924, +3.6 deg) cov 92.9 % tags [8, 5, 4]
+  drive fwd   0.204 m   cmd 0.30  T 0.58 s  !! T = 0.58 s outside calibrated 2-4 s
+  look: 18 frames, tags [4@3.24m, 5@2.93m]
+[305] fence: Move(kind='drive', value=0.14982608691820418) patch: drive 0.365 -> 0.150 | est (+0.293, +2.936, +4.5 deg) cov 93.1 % tags [5, 4]
+  drive fwd   0.139 m   cmd 0.30  T 0.41 s  !! T = 0.41 s outside calibrated 2-4 s
+  look: 18 frames, tags [4@3.11m, 5@2.78m]
+[306] fence: Move(kind='drive', value=0.08613381868355294) patch: drive 0.228 -> 0.086 | est (+0.428, +2.948, +5.7 deg) cov 93.1 % tags [5, 4]
+  drive fwd   0.080 m   cmd 0.30  T 0.26 s  !! T = 0.26 s outside calibrated 2-4 s
+  look: 18 frames, tags [4@3.04m, 5@2.70m]
+[307] patch: Move(kind='spin', value=-0.36790950162977454) end 0 (#1) | est (+0.505, +2.957, +6.2 deg) cov 93.2 % tags [5, 4]
+  spin  cw   21.080 deg cmd 0.35  T 0.22 s
+  look: 31 frames, tags [4@3.03m, 5@2.68m], rejected {7: 'out of range (d 0.98 m, oblique 76 deg)', 3: 'out of range (d 3.65 m, oblique 41 deg)'}
+[308] patch: Move(kind='drive', value=0.16216885386575286) end 0 (#1) | est (+0.502, +2.957, -20.0 deg) cov 93.2 % tags [5, 4]
+  drive fwd   0.150 m   cmd 0.30  T 0.44 s  !! T = 0.44 s outside calibrated 2-4 s
+  look: 40 frames, tags [3@3.49m, 4@2.85m, 5@2.51m], rejected {7: 'out of range (d 0.83 m, oblique 69 deg)'}
+[309] patch: Move(kind='spin', value=0.34717702877411205) start 1 (#2) | est (+0.656, +2.902, -19.9 deg) cov 93.2 % tags [5, 4, 3]
+  spin  ccw  19.892 deg cmd 0.35  T 0.18 s  !! pulse T = 0.18 s outside fitted 0.241-0.74 s
+  look: 30 frames, tags [4@2.86m, 5@2.52m], rejected {7: 'out of range (d 0.84 m, oblique 69 deg)'}
+[310] fence: Move(kind='drive', value=0.3301009620062851) patch: drive 0.750 -> 0.330 | est (+0.656, +2.902, +3.5 deg) cov 93.2 % tags [5, 4]
+  drive fwd   0.306 m   cmd 0.30  T 0.83 s  !! T = 0.83 s outside calibrated 2-4 s
+  look: 30 frames, tags [4@2.59m, 5@2.21m], rejected {7: 'out of range (d 0.53 m, oblique 61 deg)'}
+[311] fence: Move(kind='drive', value=0.1904452739255981) patch: drive 0.750 -> 0.190 | est (+0.982, +2.925, +4.8 deg) cov 93.3 % tags [5, 4]
+  drive fwd   0.176 m   cmd 0.30  T 0.51 s  !! T = 0.51 s outside calibrated 2-4 s
+  look: 18 frames, tags [4@2.44m, 5@2.04m]
+[312] fence: Move(kind='drive', value=0.10351935924075092) patch: drive 0.750 -> 0.104 | est (+1.165, +2.944, +5.6 deg) cov 93.3 % tags [5, 4]
+  drive fwd   0.096 m   cmd 0.30  T 0.30 s  !! T = 0.30 s outside calibrated 2-4 s
+  look: 20 frames, tags [4@2.36m, 5@1.94m]
+[313] fence: Move(kind='drive', value=0.06097788951283802) patch: drive 0.750 -> 0.061 | est (+1.266, +2.955, +5.6 deg) cov 93.3 % tags [5, 4]
+  drive fwd   0.056 m   cmd 0.30  T 0.20 s  !! T = 0.20 s outside calibrated 2-4 s
+  look: 10 frames, tags [5@1.89m]
+[314] fence: Move(kind='spin', value=-1.554104506430735) patch: drive 0.750 -> recover | est (+1.324, +2.962, +5.9 deg) cov 93.4 % tags [5]
+  spin  cw   89.044 deg cmd 0.35  T 0.60 s
+  look: 36 frames, tags [0@3.24m, 1@3.11m, 3@3.06m, 11@2.89m]
+[315] patch: Move(kind='spin', value=1.3843977007337762) end 1 (#3) | est (+1.328, +2.965, -81.8 deg) cov 93.4 % tags [11, 3, 1, 0]
+  spin  ccw  79.320 deg cmd 0.35  T 0.57 s
+  look: 16 frames, tags [4@2.34m, 5@1.89m]
+[316] patch: Move(kind='drive', value=0.75) end 1 (#3) | est (+1.322, +2.965, -7.0 deg) cov 93.4 % tags [5, 4]
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 10 frames, tags [5@1.12m]
+[317] patch: Move(kind='drive', value=0.33431784779793083) end 1 (#3) | est (+2.106, +2.888, +0.3 deg) cov 93.5 % tags [5]
+  drive fwd   0.310 m   cmd 0.30  T 0.84 s  !! T = 0.84 s outside calibrated 2-4 s
+  look: 9 frames, tags [5@0.78m]
+[318] patch: Move(kind='spin', value=-2.0622595841048756) start 2 (#4) | est (+2.478, +2.897, +1.9 deg) cov 93.5 % tags [5]
+  spin  cw  118.159 deg cmd 0.35  T 0.76 s  !! pulse T = 0.76 s outside fitted 0.222-0.579 s
+  look: 36 frames, tags [1@3.21m], rejected {0: 'out of range (d 3.65 m, oblique 35 deg)', 4: 'out of range (d 1.51 m, oblique 62 deg)', 11: 'out of range (d 3.58 m, oblique 41 deg)'}
+[319] patch: Move(kind='spin', value=-0.29143821805094117) start 2 (#4) | est (+2.478, +2.897, -99.6 deg) cov 93.5 % tags [1]
+  spin  cw   16.698 deg cmd 0.35  T 0.19 s
+  look: 27 frames, tags [1@3.21m], rejected {0: 'out of range (d 3.65 m, oblique 34 deg)', 11: 'out of range (d 3.59 m, oblique 41 deg)'}
+[320] patch: Move(kind='drive', value=0.2206563836894853) start 2 (#4) | est (+2.478, +2.897, -121.5 deg) cov 93.5 % tags [1]
+  drive fwd   0.204 m   cmd 0.30  T 0.58 s  !! T = 0.58 s outside calibrated 2-4 s
+  look: 34 frames, tags [0@3.43m, 1@3.00m, 10@2.83m, 11@3.38m], rejected {2: 'only 1 frames'}
+[321] patch: Move(kind='spin', value=-1.0209975052796496) start 2 (#4) | est (+2.374, +2.725, -121.5 deg) cov 93.5 % tags [10, 1, 11, 0]
+  spin  cw   58.499 deg cmd 0.35  T 0.43 s
+  look: 6 frames, tags [9@2.57m]
+[322] patch: Move(kind='drive', value=0.75) end 2 (#5) | est (+2.379, +2.732, +174.3 deg) cov 93.5 % tags [9]
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 21 frames, tags [9@1.81m, 10@2.18m], rejected {8: 'out of range (d 1.20 m, oblique 72 deg)'}
+[323] patch: Move(kind='spin', value=0.20027722893034117) end 2 (#5) | est (+1.633, +2.799, +178.1 deg) cov 93.8 % tags [9, 10]
+  spin  ccw  11.475 deg cmd 0.35  T 0.13 s  !! pulse T = 0.13 s outside fitted 0.241-0.74 s
+  look: 27 frames, tags [9@1.82m, 10@2.19m], rejected {8: 'out of range (d 1.21 m, oblique 72 deg)'}
+[324] patch: Move(kind='drive', value=0.6011312129414622) end 2 (#5) | est (+1.635, +2.799, -175.0 deg) cov 93.8 % tags [9, 10]
+  drive fwd   0.557 m   cmd 0.30  T 1.47 s  !! T = 1.47 s outside calibrated 2-4 s
+  look: 18 frames, tags [9@1.19m, 10@1.68m]
+[325] patch: Move(kind='drive', value=0.25159266767347893) start 3 (#6) | est (+1.014, +2.738, -172.3 deg) cov 94.0 % tags [9, 10]
+  drive fwd   0.233 m   cmd 0.30  T 0.65 s  !! T = 0.65 s outside calibrated 2-4 s
+  look: 10 frames, tags [9@0.94m]
+[326] patch: Move(kind='spin', value=-0.2386585428985395) end 3 (#7) | est (+0.765, +2.702, -171.5 deg) cov 94.1 % tags [9]
+  spin  cw   13.674 deg cmd 0.35  T 0.18 s  !! pulse T = 0.18 s outside fitted 0.222-0.579 s
+  look: 10 frames, tags [9@0.94m]
+[327] patch: Move(kind='spin', value=0.21857310930926) end 3 (#7) | est (+0.766, +2.703, +162.5 deg) cov 94.1 % tags [9]
+  spin  ccw  12.523 deg cmd 0.35  T 0.13 s  !! pulse T = 0.13 s outside fitted 0.241-0.74 s
+  look: 10 frames, tags [9@0.94m]
+[328] patch: Move(kind='drive', value=0.4461423074488269) end 3 (#7) | est (+0.767, +2.707, +169.6 deg) cov 94.1 % tags [9]
+  drive fwd   0.413 m   cmd 0.30  T 1.10 s  !! T = 1.10 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[329] localize: Move(kind='spin', value=0.721967487229751) search tag 9 | est (+0.328, +2.787, +169.6 deg) cov 94.2 % tags []
+  spin  ccw  41.366 deg cmd 0.35  T 0.32 s
+  look: 8 frames, tags [9@0.56m]
+[330] patch: Move(kind='spin', value=1.2061721066814426) start 4 (#8) | est (+0.331, +2.783, -148.8 deg) cov 94.2 % tags [9]
+  spin  ccw  69.109 deg cmd 0.35  T 0.50 s
+  look: 18 frames, tags [0@2.94m, 1@3.21m]
+[331] patch: Move(kind='drive', value=0.5576521384767158) start 4 (#8) | est (+0.331, +2.784, -83.3 deg) cov 94.2 % tags [0, 1]
+  drive fwd   0.516 m   cmd 0.30  T 1.37 s  !! T = 1.37 s outside calibrated 2-4 s
+  look: 20 frames, tags [0@2.39m, 1@2.66m]
+[332] patch: Move(kind='spin', value=0.3960086968938217) start 4 (#8) | est (+0.400, +2.249, -80.1 deg) cov 94.2 % tags [0, 1]
+  spin  ccw  22.690 deg cmd 0.35  T 0.20 s
+  look: 36 frames, tags [0@2.41m, 1@2.67m, 3@3.30m, 4@2.84m]
+[333] patch: Move(kind='drive', value=0.08738848491217716) start 4 (#8) | est (+0.395, +2.261, -56.2 deg) cov 94.2 % tags [0, 1, 4, 3]
+  drive fwd   0.081 m   cmd 0.30  T 0.27 s  !! T = 0.27 s outside calibrated 2-4 s
+  look: 30 frames, tags [0@2.32m, 1@2.56m, 3@3.19m]
+[334] patch: Move(kind='spin', value=0.9849156351075152) start 4 (#8) | est (+0.442, +2.184, -56.4 deg) cov 94.3 % tags [0, 1, 3]
+  spin  ccw  56.432 deg cmd 0.35  T 0.42 s
+  look: 36 frames, tags [3@3.20m, 4@2.79m, 5@2.73m], rejected {6: 'out of range (d 2.28 m, oblique 63 deg)'}
+[335] patch: Move(kind='drive', value=0.49835234032386233) end 4 (#9) | est (+0.440, +2.183, -3.8 deg) cov 94.3 % tags [5, 4, 3]
+  drive fwd   0.461 m   cmd 0.30  T 1.23 s  !! T = 1.23 s outside calibrated 2-4 s
+  look: 36 frames, tags [3@2.76m, 4@2.30m, 5@2.23m, 6@1.85m]
+[336] patch: Move(kind='spin', value=-0.8715903335096811) start 5 (#10) | est (+0.929, +2.156, -0.7 deg) cov 94.5 % tags [6, 5, 4, 3]
+  spin  cw   49.938 deg cmd 0.35  T 0.38 s
+  look: 27 frames, tags [1@2.38m, 3@2.77m, 4@2.28m]
+[337] patch: Move(kind='drive', value=0.2977802181632614) start 5 (#10) | est (+0.932, +2.155, -55.5 deg) cov 94.5 % tags [4, 1, 3]
+  drive fwd   0.276 m   cmd 0.30  T 0.76 s  !! T = 0.76 s outside calibrated 2-4 s
+  look: 18 frames, tags [1@2.08m, 3@2.47m]
+[338] patch: Move(kind='spin', value=-2.18863435041571) start 5 (#10) | est (+1.107, +1.901, -54.6 deg) cov 94.5 % tags [1, 3]
+  spin  cw  125.400 deg cmd 0.35  T 0.81 s  !! pulse T = 0.81 s outside fitted 0.222-0.579 s
+  look: 20 frames, tags [10@1.35m, 11@1.85m]
+[339] patch: Move(kind='spin', value=-0.2480184725449437) end 5 (#11) | est (+1.121, +1.889, -168.7 deg) cov 94.5 % tags [10, 11]
+  spin  cw   14.210 deg cmd 0.35  T 0.18 s
+  look: 10 frames, tags [10@1.35m]
+[340] patch: Move(kind='drive', value=0.6654219586623061) end 5 (#11) | est (+1.125, +1.891, +174.9 deg) cov 94.5 % tags [10]
+  drive fwd   0.616 m   cmd 0.30  T 1.62 s
+  look: 9 frames, tags [10@0.77m]
+[341] patch: Move(kind='spin', value=0.9933609808368988) start 6 (#12) | est (+0.483, +1.938, +178.7 deg) cov 94.9 % tags [10]
+  spin  ccw  56.915 deg cmd 0.35  T 0.42 s
+  look: 18 frames, tags [10@0.78m], rejected {11: 'out of range (d 1.57 m, oblique 66 deg)'}
+[342] patch: Move(kind='drive', value=0.49146008365720584) start 6 (#12) | est (+0.488, +1.941, -131.1 deg) cov 94.9 % tags [10]
+  drive fwd   0.455 m   cmd 0.30  T 1.21 s  !! T = 1.21 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[343] localize: Move(kind='spin', value=-0.6320671806284826) search tag 10 | est (+0.164, +1.571, -131.1 deg) cov 94.9 % tags []
+  spin  cw   36.215 deg cmd 0.35  T 0.30 s
+  look: 10 frames, tags [10@0.33m]
+[344] patch: Move(kind='spin', value=1.5404858514500765) start 6 (#12) | est (+0.166, +1.579, -169.0 deg) cov 94.9 % tags [10]
+  spin  ccw  88.263 deg cmd 0.35  T 0.63 s
+  look: 18 frames, tags [0@1.77m, 1@2.20m]
+[345] patch: Move(kind='drive', value=0.0841301345069459) start 6 (#12) | est (+0.166, +1.580, -91.3 deg) cov 94.9 % tags [0, 1]
+  drive fwd   0.078 m   cmd 0.30  T 0.26 s  !! T = 0.26 s outside calibrated 2-4 s
+  look: 18 frames, tags [0@1.68m, 1@2.13m]
+[346] patch: Move(kind='spin', value=1.5919962586233882) start 6 (#12) | est (+0.164, +1.499, -91.2 deg) cov 94.9 % tags [0, 1]
+  spin  ccw  91.215 deg cmd 0.35  T 0.65 s
+  look: 36 frames, tags [1@2.16m, 3@3.22m, 4@3.03m, 5@3.19m]
+[347] patch: Move(kind='spin', value=0.18316627804563643) end 6 (#13) | est (+0.162, +1.501, -10.9 deg) cov 94.9 % tags [1, 4, 5, 3]
+  spin  ccw  10.495 deg cmd 0.35  T 0.12 s  !! pulse T = 0.12 s outside fitted 0.241-0.74 s
+  look: 36 frames, tags [3@3.22m, 4@3.02m, 5@3.19m, 6@2.88m]
+[348] patch: Move(kind='drive', value=0.75) end 6 (#13) | est (+0.161, +1.500, +5.9 deg) cov 94.9 % tags [6, 4, 5, 3]
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 40 frames, tags [3@2.53m, 4@2.27m, 5@2.43m, 6@2.22m]
+[349] patch: Move(kind='spin', value=-0.7569728749870918) end 6 (#13) | est (+0.876, +1.587, +10.8 deg) cov 95.1 % tags [6, 4, 5, 3]
+  spin  cw   43.371 deg cmd 0.35  T 0.34 s
+  look: 27 frames, tags [1@1.87m, 3@2.54m, 4@2.24m]
+[350] patch: Move(kind='drive', value=0.17954873464549678) end 6 (#13) | est (+0.872, +1.598, -38.6 deg) cov 95.1 % tags [1, 4, 3]
+  drive fwd   0.166 m   cmd 0.30  T 0.48 s  !! T = 0.48 s outside calibrated 2-4 s
+  look: 30 frames, tags [1@1.70m, 3@2.34m, 4@2.08m]
+[351] patch: Move(kind='spin', value=1.693123142670751) start 7 (#14) | est (+1.024, +1.487, -37.8 deg) cov 95.2 % tags [1, 4, 3]
+  spin  ccw  97.009 deg cmd 0.35  T 0.68 s
+  look: 27 frames, tags [5@2.37m, 6@2.24m, 7@1.77m]
+[352] patch: Move(kind='drive', value=0.6170343008638858) start 7 (#14) | est (+1.022, +1.476, +58.6 deg) cov 95.2 % tags [7, 6, 5]
+  drive fwd   0.571 m   cmd 0.30  T 1.50 s  !! T = 1.50 s outside calibrated 2-4 s
+  look: 18 frames, tags [6@1.63m, 7@1.17m]
+[353] patch: Move(kind='spin', value=-1.0865651850076) start 7 (#14) | est (+1.342, +1.995, +62.3 deg) cov 95.2 % tags [7, 6]
+  spin  cw   62.256 deg cmd 0.35  T 0.45 s
+  look: 27 frames, tags [4@1.88m, 5@1.86m, 6@1.61m]
+[354] patch: Move(kind='drive', value=0.41987513049566144) end 7 (#15) | est (+1.342, +1.999, +12.4 deg) cov 95.2 % tags [6, 5, 4]
+  drive fwd   0.389 m   cmd 0.30  T 1.04 s  !! T = 1.04 s outside calibrated 2-4 s
+  look: 18 frames, tags [4@1.52m, 5@1.45m]
+[355] patch: Move(kind='spin', value=2.2400102140257467) start 8 (#16) | est (+1.746, +2.092, +14.2 deg) cov 95.3 % tags [5, 4]
+  spin  ccw 128.343 deg cmd 0.35  T 0.89 s
+  look: 18 frames, tags [7@1.13m, 8@1.68m]
+[356] patch: Move(kind='spin', value=0.23414021818851527) start 8 (#16) | est (+1.759, +2.073, +128.2 deg) cov 95.3 % tags [7, 8]
+  spin  ccw  13.415 deg cmd 0.35  T 0.14 s  !! pulse T = 0.14 s outside fitted 0.241-0.74 s
+  look: 18 frames, tags [7@1.12m, 8@1.68m]
+[357] patch: Move(kind='drive', value=0.39606755065485455) start 8 (#16) | est (+1.764, +2.068, +141.5 deg) cov 95.3 % tags [7, 8]
+  drive fwd   0.367 m   cmd 0.30  T 0.99 s  !! T = 0.99 s outside calibrated 2-4 s
+  look: 10 frames, tags [8@1.28m]
+[358] patch: Move(kind='spin', value=-2.5093023096073757) start 8 (#16) | est (+1.460, +2.306, +143.8 deg) cov 95.4 % tags [8]
+  spin  cw  143.772 deg cmd 0.35  T 0.91 s  !! pulse T = 0.91 s outside fitted 0.222-0.579 s
+  look: 20 frames, tags [5@1.74m, 6@1.34m]
+[359] patch: Move(kind='spin', value=-0.43263762557048635) start 8 (#16) | est (+1.453, +2.309, +24.8 deg) cov 95.4 % tags [6, 5]
+  spin  cw   24.788 deg cmd 0.35  T 0.24 s
+  look: 27 frames, tags [3@2.51m, 4@1.90m, 5@1.72m]
+[360] patch: Move(kind='spin', value=0.15416490445558645) end 8 (#17) | est (+1.443, +2.316, -7.6 deg) cov 95.4 % tags [5, 4, 3]
+  spin  ccw   8.833 deg cmd 0.35  T 0.11 s  !! pulse T = 0.11 s outside fitted 0.241-0.74 s
+  look: 12 frames, tags [4@1.91m, 5@1.73m, 6@1.33m]
+[361] patch: Move(kind='drive', value=0.75) end 8 (#17) | est (+1.438, +2.321, +1.5 deg) cov 95.4 % tags [6, 5, 4]
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 8 frames, tags [5@0.96m]
+[362] patch: Move(kind='drive', value=0.43658138186748713) end 8 (#17) | est (+2.201, +2.348, +5.2 deg) cov 96.0 % tags [5]
+  drive fwd   0.404 m   cmd 0.30  T 1.08 s  !! T = 1.08 s outside calibrated 2-4 s
+  look: 2 frames, tags [], rejected {5: 'only 2 frames'}
+[363] localize: Move(kind='spin', value=-1.1362198203359322) search tag 4 | est (+2.636, +2.388, +5.2 deg) cov 96.2 % tags []
+  spin  cw   65.101 deg cmd 0.35  T 0.47 s
+  look: 11 frames, tags [2@2.56m, 4@0.99m]
+[364] patch: Move(kind='spin', value=-0.7561792207114857) start 9 (#18) | est (+2.665, +2.376, -61.1 deg) cov 96.2 % tags [4, 2]
+  spin  cw   43.326 deg cmd 0.35  T 0.34 s
+  look: 6 frames, tags [], rejected {1: 'only 2 frames', 2: 'only 2 frames', 11: 'only 2 frames'}
+[365] patch: Move(kind='drive', value=0.75) start 9 (#18) | est (+2.665, +2.376, -104.4 deg) cov 96.2 % tags []
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 14 frames, tags [1@2.03m, 2@1.81m]
+[366] patch: Move(kind='drive', value=0.23333761218667967) start 9 (#18) | est (+2.458, +1.655, -104.4 deg) cov 96.2 % tags [2, 1]
+  drive fwd   0.216 m   cmd 0.30  T 0.61 s  !! T = 0.61 s outside calibrated 2-4 s
+  look: 7 frames, tags [1@1.80m]
+[367] patch: Move(kind='spin', value=-1.32165374646421) start 9 (#18) | est (+2.395, +1.414, -104.3 deg) cov 96.2 % tags [1]
+  spin  cw   75.725 deg cmd 0.35  T 0.53 s
+  look: 9 frames, tags [0@2.44m, 10@2.56m, 11@2.69m]
+[368] patch: Move(kind='spin', value=-0.16967124742078) end 9 (#19) | est (+2.395, +1.411, -171.9 deg) cov 96.2 % tags [0, 10, 11]
+  spin  cw    9.721 deg cmd 0.35  T 0.15 s  !! pulse T = 0.15 s outside fitted 0.222-0.579 s
+  look: 21 frames, tags [8@2.60m, 10@2.54m, 11@2.69m]
+[369] patch: Move(kind='drive', value=0.4790326072491625) end 9 (#19) | est (+2.401, +1.405, +172.4 deg) cov 96.2 % tags [10, 8, 11]
+  drive fwd   0.444 m   cmd 0.30  T 1.18 s  !! T = 1.18 s outside calibrated 2-4 s
+  look: 6 frames, tags [10@2.07m, 11@2.27m]
+[370] patch: Move(kind='spin', value=2.2916704428884223) start 10 (#20) | est (+1.918, +1.466, +175.1 deg) cov 96.3 % tags [10, 11]
+  spin  ccw 131.303 deg cmd 0.35  T 0.91 s  !! pulse T = 0.91 s outside fitted 0.241-0.74 s
+  look: 20 frames, tags [1@1.70m, 3@1.59m]
+[371] patch: Move(kind='spin', value=0.4199008114139232) start 10 (#20) | est (+1.906, +1.491, -78.0 deg) cov 96.3 % tags [3, 1]
+  spin  ccw  24.059 deg cmd 0.35  T 0.21 s
+  look: 5 frames, tags [3@1.60m]
+[372] patch: Move(kind='drive', value=0.75) start 10 (#20) | est (+1.902, +1.492, -49.4 deg) cov 96.3 % tags [3]
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 1 frames, tags [], rejected {3: 'only 1 frames'}
+[373] localize: Move(kind='spin', value=0.35435624859786774) search tag 3 | est (+2.390, +0.922, -49.4 deg) cov 96.3 % tags []
+  spin  ccw  20.303 deg cmd 0.35  T 0.19 s  !! pulse T = 0.19 s outside fitted 0.241-0.74 s
+  look: 6 frames, tags [3@0.84m]
+[374] patch: Move(kind='spin', value=-1.225014066000072) start 10 (#20) | est (+2.406, +0.892, -24.4 deg) cov 96.3 % tags [3]
+  spin  cw   70.188 deg cmd 0.35  T 0.49 s
+  look: 0 frames, tags []
+[375] patch: Move(kind='drive', value=0.0789611824193624) start 10 (#20) | est (+2.406, +0.892, -94.6 deg) cov 96.3 % tags []
+  drive fwd   0.073 m   cmd 0.30  T 0.25 s  !! T = 0.25 s outside calibrated 2-4 s
+  look: 6 frames, tags [1@1.34m, 2@0.99m]
+[376] patch: Move(kind='spin', value=-1.4738149278120334) start 10 (#20) | est (+2.406, +0.840, -95.6 deg) cov 96.3 % tags [2, 1]
+  spin  cw   84.443 deg cmd 0.35  T 0.57 s
+  look: 2 frames, tags [], rejected {10: 'only 1 frames', 11: 'only 1 frames'}
+[377] patch: Move(kind='drive', value=0.75) end 10 (#21) | est (+2.406, +0.840, +180.0 deg) cov 96.3 % tags []
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 12 frames, tags [0@1.49m, 10@2.01m, 11@1.85m]
+[378] patch: Move(kind='spin', value=-0.3551054851222286) end 10 (#21) | est (+1.700, +0.730, -172.0 deg) cov 96.7 % tags [0, 11, 10]
+  spin  cw   20.346 deg cmd 0.35  T 0.21 s
+  look: 24 frames, tags [8@2.71m, 10@2.00m, 11@1.85m]
+[379] patch: Move(kind='drive', value=0.38573888950655144) end 10 (#21) | est (+1.700, +0.727, +159.0 deg) cov 96.7 % tags [11, 10, 8]
+  drive fwd   0.357 m   cmd 0.30  T 0.96 s  !! T = 0.96 s outside calibrated 2-4 s
+  look: 4 frames, tags [], rejected {10: 'only 2 frames', 11: 'only 2 frames'}
+[380] localize: Move(kind='spin', value=-0.46409739921576953) search tag 9 | est (+1.340, +0.866, +159.0 deg) cov 96.8 % tags []
+  spin  cw   26.591 deg cmd 0.35  T 0.25 s
+  look: 2 frames, tags [], rejected {8: 'only 1 frames', 10: 'only 1 frames'}
+[381] localize: Move(kind='spin', value=-0.38688670692806437) search tag 8 | est (+1.340, +0.866, +132.4 deg) cov 96.8 % tags []
+  spin  cw   22.167 deg cmd 0.35  T 0.22 s
+  look: 0 frames, tags []
+[382] localize: Move(kind='spin', value=-0.4223329515655201) search tag 7 | est (+1.340, +0.866, +110.2 deg) cov 96.8 % tags []
+  spin  cw   24.198 deg cmd 0.35  T 0.24 s
+  look: 20 frames, tags [5@2.45m, 6@2.57m, 7@2.28m, 8@2.42m]
+[383] patch: Move(kind='spin', value=-2.980721148667551) start 11 (#22) | est (+1.335, +0.865, +84.1 deg) cov 96.8 % tags [7, 8, 5, 6]
+  spin  cw  170.783 deg cmd 0.35  T 1.06 s  !! pulse T = 1.06 s outside fitted 0.222-0.579 s
+  look: 3 frames, tags [1@1.06m]
+[384] patch: Move(kind='spin', value=-0.28926347724148793) start 11 (#22) | est (+1.312, +0.883, -67.2 deg) cov 96.8 % tags [1]
+  spin  cw   16.574 deg cmd 0.35  T 0.19 s
+  look: 1 frames, tags [], rejected {1: 'only 1 frames'}
+[385] patch: Move(kind='drive', value=0.4025422656371068) start 11 (#22) | est (+1.312, +0.883, -83.8 deg) cov 96.8 % tags []
+  drive fwd   0.373 m   cmd 0.30  T 1.00 s  !! T = 1.00 s outside calibrated 2-4 s
+  look: 10 frames, tags [1@0.63m]
+[386] patch: Move(kind='spin', value=1.448170223126559) start 11 (#22) | est (+1.358, +0.460, -83.0 deg) cov 96.8 % tags [1]
+  spin  ccw  82.974 deg cmd 0.35  T 0.59 s
+  look: 14 frames, tags [3@1.82m, 4@2.08m]
+[387] patch: Move(kind='drive', value=0.3652799648216051) end 11 (#23) | est (+1.353, +0.459, -8.6 deg) cov 96.8 % tags [3, 4]
+  drive fwd   0.338 m   cmd 0.30  T 0.92 s  !! T = 0.92 s outside calibrated 2-4 s
+  look: 6 frames, tags [3@1.44m]
+[388] patch: Move(kind='spin', value=0.6632894717552138) start 12 (#24) | est (+1.714, +0.407, -6.5 deg) cov 96.9 % tags [3]
+  spin  ccw  38.004 deg cmd 0.35  T 0.30 s
+  look: 12 frames, tags [3@1.45m, 4@1.81m, 5@2.52m]
+[389] patch: Move(kind='drive', value=0.29484709016165045) start 12 (#24) | est (+1.708, +0.404, +30.4 deg) cov 96.9 % tags [3, 4, 5]
+  drive fwd   0.273 m   cmd 0.30  T 0.75 s  !! T = 0.75 s outside calibrated 2-4 s
+  look: 12 frames, tags [3@1.19m, 4@1.52m, 5@2.26m]
+[390] patch: Move(kind='spin', value=-0.5558718231311008) start 12 (#24) | est (+1.959, +0.545, +31.8 deg) cov 97.0 % tags [3, 4, 5]
+  spin  cw   31.849 deg cmd 0.35  T 0.28 s
+  look: 6 frames, tags [3@1.18m]
+[391] patch: Move(kind='drive', value=0.6357431870977945) end 12 (#25) | est (+1.962, +0.543, -3.3 deg) cov 97.0 % tags [3]
+  drive fwd   0.589 m   cmd 0.30  T 1.55 s  !! T = 1.55 s outside calibrated 2-4 s
+  look: 4 frames, tags [3@0.52m]
+[392] patch: Move(kind='spin', value=-0.827217570215695) start 13 (#26) | est (+2.634, +0.507, +0.6 deg) cov 97.4 % tags [3]
+  spin  cw   47.396 deg cmd 0.35  T 0.37 s
+  look: 0 frames, tags []
+[393] localize: Move(kind='spin', value=0.8042961434841834) search tag 3 | est (+2.634, +0.507, -46.8 deg) cov 97.4 % tags []
+  spin  ccw  46.083 deg cmd 0.35  T 0.35 s
+  look: 6 frames, tags [3@0.52m]
+[394] patch: Move(kind='spin', value=-0.8216523132994491) start 13 (#26) | est (+2.633, +0.501, +1.1 deg) cov 97.4 % tags [3]
+  spin  cw   47.077 deg cmd 0.35  T 0.36 s
+  look: 0 frames, tags []
+[395] patch: Move(kind='drive', value=0.26846738676950754) start 13 (#26) | est (+2.633, +0.501, -46.0 deg) cov 97.4 % tags []
+  drive fwd   0.249 m   cmd 0.30  T 0.69 s  !! T = 0.69 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[396] patch: Move(kind='spin', value=-2.3392566665320826) start 13 (#26) | est (+2.820, +0.308, -46.0 deg) cov 97.4 % tags []
+  spin  cw  134.030 deg cmd 0.35  T 0.85 s  !! pulse T = 0.85 s outside fitted 0.222-0.579 s
+  look: 8 frames, tags [2@0.59m, 11@3.06m]
+[397] patch: Move(kind='spin', value=-0.573395838132793) start 13 (#26) | est (+2.861, +0.320, -147.1 deg) cov 97.4 % tags [2, 11]
+  spin  cw   32.853 deg cmd 0.35  T 0.28 s
+  look: 4 frames, tags [11@3.03m]
+[398] patch: Move(kind='drive', value=0.5398340749428161) end 13 (#27) | est (+2.862, +0.319, +175.8 deg) cov 97.4 % tags [11]
+  drive fwd   0.500 m   cmd 0.30  T 1.32 s  !! T = 1.32 s outside calibrated 2-4 s
+  look: 14 frames, tags [1@0.95m, 11@2.49m]
+[399] patch: Move(kind='spin', value=0.4486610116532699) start 14 (#28) | est (+2.313, +0.343, +178.6 deg) cov 97.5 % tags [1, 11]
+  spin  ccw  25.706 deg cmd 0.35  T 0.22 s
+  look: 10 frames, tags [1@0.96m, 11@2.53m]
+[400] fence: Move(kind='drive', value=0.49646965741890126) patch: drive 0.585 -> 0.496 | est (+2.320, +0.339, -156.1 deg) cov 97.5 % tags [1, 11]
+  drive fwd   0.460 m   cmd 0.30  T 1.22 s  !! T = 1.22 s outside calibrated 2-4 s
+  look: 8 frames, tags [1@0.45m, 11@2.09m]
+[401] patch: Move(kind='drive', value=0.1233467771416221) start 14 (#28) | est (+1.859, +0.122, -153.9 deg) cov 97.5 % tags [1, 11]
+  drive fwd   0.114 m   cmd 0.30  T 0.35 s  !! T = 0.35 s outside calibrated 2-4 s
+  look: 5 frames, tags [11@1.98m]
+[402] patch: Move(kind='spin', value=-0.4607951779359656) start 14 (#28) | est (+1.757, +0.073, -153.6 deg) cov 97.6 % tags [11]
+  spin  cw   26.402 deg cmd 0.35  T 0.25 s
+  look: 2 frames, tags [], rejected {11: 'only 2 frames'}
+[403] localize: Move(kind='spin', value=-0.22033981577686657) search tag 11 | est (+1.757, +0.073, +180.0 deg) cov 97.6 % tags []
+  spin  cw   12.625 deg cmd 0.35  T 0.17 s  !! pulse T = 0.17 s outside fitted 0.222-0.579 s
+  look: 6 frames, tags [11@1.97m]
+[404] patch: Move(kind='spin', value=0.3288461322567695) start 14 (#28) | est (+1.761, +0.074, +161.2 deg) cov 97.6 % tags [11]
+  spin  ccw  18.841 deg cmd 0.35  T 0.18 s  !! pulse T = 0.18 s outside fitted 0.241-0.74 s
+  look: 4 frames, tags [11@1.98m]
+[405] patch: Move(kind='drive', value=0.75) end 14 (#29) | est (+1.765, +0.076, +176.2 deg) cov 97.6 % tags [11]
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 4 frames, tags [], rejected {0: 'out of range (d 0.58 m, oblique 63 deg)', 11: 'only 2 frames'}
+[406] patch: Move(kind='spin', value=0.1592362376565566) end 14 (#29) | est (+1.017, +0.126, +176.2 deg) cov 97.9 % tags []
+  spin  ccw   9.124 deg cmd 0.35  T 0.11 s  !! pulse T = 0.11 s outside fitted 0.241-0.74 s
+  look: 4 frames, tags [], rejected {0: 'out of range (d 0.58 m, oblique 64 deg)', 11: 'only 2 frames'}
+[407] fence: Move(kind='drive', value=0.39348158852247567) patch: drive 0.459 -> 0.393 | est (+1.017, +0.126, -174.7 deg) cov 97.9 % tags []
+  drive fwd   0.364 m   cmd 0.30  T 0.98 s  !! T = 0.98 s outside calibrated 2-4 s
+  look: 0 frames, tags []
+[408] localize: Move(kind='spin', value=-0.5789956964211767) search tag 11 | est (+0.625, +0.090, -174.7 deg) cov 97.9 % tags []
+  spin  cw   33.174 deg cmd 0.35  T 0.29 s
+  look: 9 frames, tags [11@0.91m]
+[409] patch: Move(kind='spin', value=0.33877610307712747) end 14 (#29) | est (+0.652, +0.070, +152.2 deg) cov 97.9 % tags [11]
+  spin  ccw  19.410 deg cmd 0.35  T 0.18 s  !! pulse T = 0.18 s outside fitted 0.241-0.74 s
+  look: 5 frames, tags [11@0.92m]
+[410] patch: Move(kind='drive', value=0.09565913312687795) end 14 (#29) | est (+0.653, +0.059, +173.0 deg) cov 97.9 % tags [11]
+  drive fwd   0.089 m   cmd 0.30  T 0.28 s  !! T = 0.28 s outside calibrated 2-4 s
+  look: 6 frames, tags [11@0.84m]
+[411] patch: Move(kind='spin', value=-1.732135779635461) start 15 (#30) | est (+0.566, +0.063, +172.9 deg) cov 98.0 % tags [11]
+  spin  cw   99.244 deg cmd 0.35  T 0.66 s
+  look: 20 frames, tags [7@3.28m, 8@3.13m], rejected {5: 'out of range (d 3.61 m, oblique 43 deg)', 6: 'out of range (d 3.70 m, oblique 31 deg)'}
+[412] patch: Move(kind='drive', value=0.26851026014363444) start 15 (#30) | est (+0.563, +0.058, +79.3 deg) cov 98.0 % tags [8, 7]
+  drive fwd   0.249 m   cmd 0.30  T 0.69 s  !! T = 0.69 s outside calibrated 2-4 s
+  look: 16 frames, tags [5@3.37m, 6@3.43m, 7@2.99m, 8@2.86m]
+[413] patch: Move(kind='spin', value=-1.4023348719808657) start 15 (#30) | est (+0.606, +0.301, +80.3 deg) cov 98.0 % tags [8, 7, 5, 6]
+  spin  cw   80.348 deg cmd 0.35  T 0.55 s
+  look: 20 frames, tags [1@1.03m, 3@2.58m, 4@2.83m, 5@3.34m]
+[414] patch: Move(kind='spin', value=-0.20176525494231506) end 15 (#31) | est (+0.588, +0.308, +12.2 deg) cov 98.0 % tags [1, 3, 4, 5]
+  spin  cw   11.560 deg cmd 0.35  T 0.16 s  !! pulse T = 0.16 s outside fitted 0.222-0.579 s
+  look: 12 frames, tags [3@2.58m, 4@2.83m], rejected {1: 'out of range (d 1.04 m, oblique 61 deg)'}
+[415] patch: Move(kind='drive', value=0.75) end 15 (#31) | est (+0.588, +0.307, -4.3 deg) cov 98.0 % tags [3, 4]
+  drive fwd   0.694 m   cmd 0.30  T 1.82 s
+  look: 6 frames, tags [3@1.83m, 4@2.18m]
+[416] stop: None target | est (+1.344, +0.252, -1.2 deg) cov 98.4 % tags [3, 4]
+=== target after 416 steps, 1178.5 s, 83.66 m: coverage 98.4 % (overlap 52.0 %); 182 drives, 233 spins, 416 looks; behaviors {'fence': 40, 'sweep': 237, 'localize': 44, 'patch': 94, 'stop': 1}; log /home/ubuntu/ros2_ws/src/CSE276A/HW5/logs/run_20261130_024858
